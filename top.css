@@ -1,0 +1,36 @@
+/* Главная страница: верх (.hero), набор (.set) и блок донатов (.donat) */
+@font-face{font-family:Cormorant;src:url(cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.hero{--red:#9b2323;--ink:#2b1d18;--line:#d8c6a6;background:#f3e8d4;color:var(--ink);font:500 16.5px/1.6 Montserrat,system-ui,sans-serif;font-variant-numeric:lining-nums;border-bottom:1px solid var(--line)}
+.hero.red-bg :focus-visible{outline-color:#2b1d18}
+.hero .btn{background:var(--red);color:#fff8ea;border-radius:99px;font-weight:600;padding-inline:26px}
+.hero .btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px #8a6a55}
+.hero .btn.sm{padding-inline:18px}
+@media(hover:hover){.hero .btn:hover{background:#7d1a1a}.hero .btn.line:hover{background:#eadbbd}}
+.hero .top{position:relative}.hero .top::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:var(--line)}
+.hero .logo{font:700 30px/1 Cormorant,Georgia,serif;letter-spacing:0;color:var(--red)}.hero .logo img{border:0}
+.hero .hg{padding-top:34px}
+.hero h1{font-family:Cormorant,Georgia,serif;font-weight:700;letter-spacing:0;color:var(--ink);font-size:clamp(42px,6vw,76px);line-height:.98}
+.hero h1::after{content:"";display:block;width:120px;height:2px;background:var(--red);margin-top:26px}
+.hero .facts{font-size:16.5px}.hero .facts li,.hero .facts li:last-child{border-color:var(--line)}.hero .facts b{color:var(--red);font-weight:600}
+.hero .sheet{border-radius:22px;overflow:hidden;background:#3a2a26 url(vecher.jpg) top/100% auto no-repeat;box-shadow:0 18px 44px -22px #5b3a2280}
+.hero .sheet .card{border-radius:0;background:#fdf8ec;padding:18px 16px}
+.hero .pad{background:#fffdf6;border-radius:4px}.hero .pad .guide path{stroke:#dcc3a4}.hero .pad .guide rect{stroke:#b98f6c;stroke-width:.8}
+@media(max-width:760px){.hero .hg{padding-top:20px}.hero h1::after{margin-top:18px}.hero .sheet{max-width:none;margin-top:24px;padding-top:56%}.hero .sheet .al{width:62%}}
+@media(max-width:420px){.hero .btn:not(.sm){padding-inline:14px}.hero .top{gap:10px 8px}.hero .top::after{left:16px;right:16px}.hero .top .buyt{display:contents}.hero .top .buyt>span{width:auto;margin:0;font-size:14px}.hero .top .buyt .btn{padding-inline:15px;font-size:14px}.hero .logo{font-size:24px;gap:8px}.hero .logo img{width:38px;height:38px}}
+.donat{--red:#9b2323;background:#f3e8d4;color:#2b1d18;font:500 16.5px/1.6 Montserrat,system-ui,sans-serif;border-bottom:1px solid #d8c6a6}
+.donat img{display:block;width:100%;height:clamp(240px,38vw,620px);object-fit:cover;object-position:50% 100%}
+.donat .don{padding-block:20px 44px}
+.donat h2{font-family:Cormorant,Georgia,serif;font-weight:700;letter-spacing:0;font-size:clamp(30px,4vw,46px);line-height:1.08}
+.donat .lead{color:#6e5242;font-size:17px}
+.donat .btn{background:var(--red);color:#fff8ea;border-radius:99px;font-weight:600;padding-inline:26px}
+.donat :focus-visible{outline-color:#2b1d18}
+@media(hover:hover){.donat .btn:hover{background:#7d1a1a}}
+@media(max-width:420px){.donat img{height:auto;aspect-ratio:1513/640;object-position:25% 100%}}
+.set{--red:#a80f28;--gold:#fff3dc;background:#a80f28;color:#fff3dc}
+.set .btn{background:#fff3dc;color:#a80f28}
+.set .btn.line{background:none;color:#fff3dc;box-shadow:inset 0 0 0 1.5px #f3b9b4}
+.set .btn[disabled]{background:#bf4153;color:#ffffff}
+.set .pk{background:#fffdf7;color:#1d1413}.set .pk[aria-pressed=true]{background:#ffdcd6}
+@media(hover:hover){.set .btn:not([disabled]):hover{filter:brightness(1.08)}}
+.set .who img{width:150px;padding:14px 32px;border-radius:24px;background:#fff3dc}
