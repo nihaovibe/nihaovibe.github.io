@@ -115,3 +115,4 @@ section.s{padding-top:36px}.word .left{max-width:340px;width:100%;margin:auto}}
 @media(max-width:420px){.top .buyt>span{display:inline;width:100%;margin-top:4px}.top .buyt{gap:6px 8px}.top .buyt .btn:first-child{order:0}}
 .don{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;padding-block:44px 24px}.don>div{flex:1 1 300px}
 .lhead .bk{font-size:16px;margin-top:12px}
+.full{display:grid;grid-template-columns:1fr 1fr;gap:12px 44px}.own{font-size:22px;margin:30px 0 14px}@media(max-width:760px){.full{grid-template-columns:minmax(0,1fr)}}
