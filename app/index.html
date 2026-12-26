@@ -180,5 +180,5 @@ function progress(){
   const r=$('#reset');r.onclick=()=>{if(!r.dataset.y){r.dataset.y=1;r.textContent='Точно стереть все успехи?';r.classList.add('main');return}S={w:{},days:[],n:S.n,les:S.les,sess:null,newDay:0,newCount:0};save();progress()};
 }
 for(const t of['today','lessons','progress'])$('#n-'+t).onclick=()=>go(t);
-go('today');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.().catch(()=>{});for(const f of['alisa','syoma','fufu','fufu-strict','taxi','hotel'])new Image().src=f+'.jpg';
+go('today');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});navigator.storage?.persist?.().catch(()=>{});for(const f of['alisa','syoma','fufu','fufu-strict','taxi','hotel'])new Image().src=f+'.jpg';
 }</script></body></html>
