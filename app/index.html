@@ -56,6 +56,8 @@ dialog{border:0;border-radius:24px;padding:16px;width:min(420px,calc(100% - 24px
 .fine{font-size:13px;color:var(--soft)}
 #inst{background:#ffc928;border-color:#ffc928;color:#2a1a17;gap:10px;min-height:54px;font-size:17px}
 .words button{min-height:56px}
+.picks{display:grid}.picks label,.agree{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;min-height:46px;border-top:1px solid var(--line);cursor:pointer}.picks input,.agree input{width:24px;height:24px;margin:0;accent-color:var(--red)}
+button:disabled{opacity:.55;cursor:default}.opts button:disabled{opacity:1}.code{font:700 21px/1.3 ui-monospace,monospace;background:#ffc928;border-radius:12px;padding:10px 12px;max-width:100%;overflow-wrap:anywhere}
 textarea,select{width:100%;font:16px/1.4 Montserrat,system-ui,sans-serif;padding:12px 14px;border:2px solid #8a6b57;border-radius:16px;background:#fffdf5;color:var(--ink)}select{min-height:48px}
 .open{background:var(--card);border-radius:22px;padding:16px;display:grid;gap:10px}
 .more a{grid-template-columns:34px 1fr 24px;align-items:center}.lock{color:#8a6b57}
@@ -76,6 +78,7 @@ const BOOK=[['你最近怎么样','Как дела в последнее вре�
 const EXTRA={restaurant:['在餐厅','В ресторане'],hat:['买衣服','Одежда и магазин'],fufu:['祝你圣诞快乐','С Рождеством! Урок с Фуфу']};
 const NN=i=>'u'+String(i+1).padStart(2,'0');
 BOOK.forEach((b,i)=>LESSONS[NN(i)]={n:i+1,z:b[0],t:b[1]});for(const k in EXTRA)LESSONS[k]={z:EXTRA[k][0],t:EXTRA[k][1]};
+const KASSA=''; // адрес сервера оплаты. Пока пусто, уроки продаются на Boosty
 const FREE=['taxi','hotel'],LKEY='nv-app-lessons',STORE='nv-lessons';
 let ALL=[],BY={};const IDS={};for(const k of FREE)for(const w of WORDS[k])IDS[w.h]??=w.id;
 // Открытые платные уроки: слова лежат в телефоне, звук и полный урок – в кэше
@@ -210,19 +213,23 @@ function finish(){
   m.innerHTML=`<img class="fin" src="${s.bad>s.ok?'fufu.jpg':'alisa.jpg'}" alt=""><div class="stack" style="text-align:center"><h1>${s.bad?'Занятие пройдено!':'Без единой ошибки!'}</h1><p>${s.nw?'Новых слов: '+s.nw+'. ':''}В тесте верно с первого раза: ${s.ok} из ${s.ok+s.bad}.</p><p><b>${pl(n,'день','дня','дней')} подряд.</b> Приходите завтра, и серия продолжится.</p>${weekRow()}<button class="main" id="ok">Готово</button></div>`;
   m.scrollTop=0;$('#ok').onclick=()=>go('today');
 }
+const myCode=()=>{const c=KASSA&&ls('nv-code');return c?`<p>Мой код: <b>${esc(c)}</b></p>`:''};
 const wl=k=>`<details><summary style="min-height:44px;padding:10px 0;font-weight:600;cursor:pointer">Все слова</summary><ul class="words">${WORDS[k].map(w=>{const b=S.w[w.id]?.b||0;return `<li><button data-w="${esc(w.id)}"><span class="zh">${esc(w.h)}</span><span><b>${esc(w.p)}</b>${esc(w.r)}</span><span class="dot ${b>2?'full':b?'mid':''}" role="img" aria-label="${b>2?'выучено':b?'учу':'новое'}"></span></button></li>`}).join('')}</ul></details>`;
 const card=k=>{const l=LESSONS[k],n=WORDS[k].length;return `<section class="lesson" id="l-${k}">${l.img?`<img src="${l.img}" alt="${l.alt}">`:''}<div><h2>${l.n?l.n+'. ':''}${l.t} <span class="zh">${l.z}</span></h2><p class="soft">${FREE.includes(k)?'Бесплатно. ':'Урок открыт. '}${n?pl(n,'слово','слова','слов')+', выучено '+known(WORDS[k]):''}</p>${n?`<button class="main" data-go="${k}">Учить слова</button>`:''}<button data-full="${k}">Весь урок: мультик, грамматика, экзамен</button>${n?wl(k):''}</div></section>`};
 const lockRow=k=>`<li><a href="${SITE+k}.html" target="_blank" rel="noopener"><b>${LESSONS[k].n||'★'}</b><span><span class="zh">${LESSONS[k].z}</span><small>${LESSONS[k].t}</small></span><svg class="lock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" role="img" aria-label="Закрыт"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a></li>`;
 function lessons(msg=''){
   const paid=opened().filter(k=>!FREE.includes(k)),lock=Object.keys(LESSONS).filter(k=>!WORDS[k]&&k!='fufu');
-  m.innerHTML=`<div class="stack"><h1>Уроки</h1>${paid.length?'<h2>Мои уроки</h2>'+paid.map(card).join(''):''}
+  m.innerHTML=`<div class="stack"><h1>Уроки</h1>${paid.length?'<h2>Мои уроки</h2>'+myCode()+paid.map(card).join(''):''}
   ${FREE.map(card).join('')}
-  ${lock.length||msg?`<section class="open"><h2>Уже купили урок?</h2><p class="soft">Вставьте личную ссылку на урок из Boosty. Можно сразу несколько.</p><textarea id="lk" rows="2" aria-label="Ссылка на купленный урок" autocomplete="off" placeholder="https://nihaovibe.ru/u01.html#…"></textarea><button class="main" id="lo">Открыть в приложении</button><p id="lm" role="status">${esc(msg)}</p></section>`:''}
-  ${lock.length?`<h2>Уроки к учебнику НПККЯ</h2><p class="soft">«Новый практический курс китайского языка», 3 издание. Нажмите на урок, чтобы посмотреть его на сайте.</p><a class="btn main" href="${BOOSTY}" target="_blank" rel="noopener">Купить на Boosty</a><ul class="more">${lock.map(lockRow).join('')}</ul>`:''}</div>`;
+  ${lock.length||msg?`<section class="open"><h2>Уже купили урок?</h2><p class="soft">${KASSA?'Введите личный код или вставьте ссылку на урок.':'Вставьте личную ссылку на урок из Boosty. Можно сразу несколько.'}</p><textarea id="lk" rows="2" aria-label="Ссылка на купленный урок" autocomplete="off" placeholder="${KASSA?'NIHAO-XXXX-XXXX-XXXX':'https://nihaovibe.ru/u01.html#…'}"></textarea><button class="main" id="lo">Открыть в приложении</button><p id="lm" role="status">${esc(msg)}</p></section>`:''}
+  ${lock.length?`<h2>Уроки к учебнику НПККЯ</h2><p class="soft">«Новый практический курс китайского языка», 3 издание. Нажмите на урок, чтобы посмотреть его на сайте.</p>${KASSA?'<div id="buy"></div>':`<a class="btn main" href="${BOOSTY}" target="_blank" rel="noopener">Купить на Boosty</a>`}<ul class="more">${lock.map(lockRow).join('')}</ul>`:''}</div>`;
   m.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{dlg.innerHTML='<div id="d"></div><button id="dx" style="width:100%;margin-top:12px">Закрыть</button>';dlg.showModal();wordCard($('#d'),BY[b.dataset.w],true);play(b.dataset.w);$('#dx').onclick=()=>dlg.close()});
   m.querySelectorAll('[data-full]').forEach(b=>b.onclick=()=>full(b.dataset.full));
   m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.les=b.dataset.go;S.sess=null;save();if(!WORDS[S.les].some(w=>!S.w[w.id])&&!due().length){go('today');return}begin(!left());step()});
-  if($('#lo'))$('#lo').onclick=async()=>{const t=$('#lk').value;let f=[...t.matchAll(/([a-z]+\d*)\.html#([\w%-]{20,})/g)].map(x=>[x[1],decodeURIComponent(x[2]).replace(/=+$/,'')]).filter(x=>LESSONS[x[0]]&&!FREE.includes(x[0]));
+  buyUI();
+  if($('#lo'))$('#lo').onclick=async()=>{const t=$('#lk').value,cd=KASSA&&t.toUpperCase().match(/NIHAO-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}/);
+    if(cd){$('#lo').disabled=true;$('#lm').textContent='Проверяю код…';const x=await openCode(cd[0]);if(tab=='lessons'&&!$('#nav').hidden){lessons(x.msg);(x.ok.length?$('#l-'+x.ok[0]):$('.open'))?.scrollIntoView({block:'start'})}return}
+    let f=[...t.matchAll(/([a-z]+\d*)\.html#([\w%-]{20,})/g)].map(x=>[x[1],decodeURIComponent(x[2]).replace(/=+$/,'')]).filter(x=>LESSONS[x[0]]&&!FREE.includes(x[0]));
     if(!f.length){$('#lm').textContent='Не вижу ссылки на урок. Скопируйте её из поста на Boosty целиком, вместе с символами после #.';return}
     $('#lo').disabled=true;const ok=[],bad=[];let net=false;for(const[k,c]of f){$('#lm').textContent='Открываю: '+LESSONS[k].t+'…';try{await unlock(k,c);ok.push(k)}catch(e){bad.push(k);net||=e=='net'}}
     if(ok.length){S.les=ok[0];save()}
@@ -232,6 +239,26 @@ function lessons(msg=''){
 }
 // Уроки, открытые раньше на сайте в этом же браузере, подхватываем сами
 (async()=>{let n=0;for(const k in LESSONS){if(FREE.includes(k)||PAID[k])continue;let c;try{c=localStorage.getItem('nv-key-'+k)}catch(e){}if(c)try{await unlock(k,c.trim().replace(/=+$/,''));n++}catch(e){}}if(n&&!$('#nav').hidden&&tab!='progress'&&!$('#lk')?.value&&!dlg.open)({today,lessons})[tab]()})();
+// Оплата и личные коды
+const api=async b=>{let r;try{r=await fetch(KASSA+'/api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}catch(e){return{error:'Нет связи. Проверьте интернет и попробуйте ещё раз',net:1}}try{return await r.json()}catch(e){return{error:'Сервер не ответил. Попробуйте позже',net:1}}};
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}return null};
+const dev=()=>{let d=ls('nv-dev');if(!d){d=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');ls('nv-dev',d)}return d};
+async function openCode(code){const x=await api({a:'open',code,dev:dev(),kind:ios?'iPhone':/Android/.test(navigator.userAgent)?'Android':'Компьютер'});if(x.error)return{ok:[],msg:x.error};
+  ls('nv-code',code);const ok=[],bad=[];for(const k in x.keys)if(LESSONS[k]){if(PAID[k]){ok.push(k);continue}try{await unlock(k,x.keys[k]);ok.push(k)}catch(e){bad.push(k)}}
+  if(ok.length){S.les=ok[0];save()}return{ok,msg:(ok.length?'Готово! Открыто уроков: '+ok.length+'. ':'')+(bad.length?'Не загрузились: '+bad.map(k=>LESSONS[k].t).join('; ')+'. Введите код ещё раз, место на устройстве уже занято за вами.':'')}}
+const cost=a=>{const u=a.filter(k=>LESSONS[k].n).length;return Math.floor(u/10)*4490+u%10*599+(a.length-u)*299},rub=n=>String(n).replace(/(\d)(?=(\d{3})+$)/g,'$1\u00a0')+' ₽';
+let cart=new Set();
+function buyUI(){const el=$('#buy');if(!el)return;const can=Object.keys(LESSONS).filter(k=>!WORDS[k]&&k!='fufu');cart=new Set([...cart].filter(k=>can.includes(k)));
+  el.innerHTML=`<section class="open"><h2>Купить уроки</h2><p class="soft">Урок учебника 599 ₽, урок к мультику 299 ₽. Любые 10 уроков учебника 4 490 ₽. Код работает на двух устройствах.</p><div class="picks">${can.map(k=>`<label><input type="checkbox" id="b-${k}" value="${k}" ${cart.has(k)?'checked':''}><span>${LESSONS[k].n?LESSONS[k].n+'. ':''}${LESSONS[k].t}</span></label>`).join('')}</div><label class="agree"><input type="checkbox" id="b-ok"><span>Я согласен с <a href="${SITE}oferta.html" target="_blank" rel="noopener">условиями покупки и возврата</a></span></label><button class="main" id="b-pay" disabled></button><p id="b-m" role="status"></p></section>`;
+  const upd=()=>{const a=[...cart];$('#b-pay').textContent=a.length?'Оплатить '+rub(cost(a)):'Выберите уроки';$('#b-pay').disabled=!a.length||!$('#b-ok').checked};
+  el.querySelectorAll('.picks input').forEach(i=>i.onchange=()=>{i.checked?cart.add(i.value):cart.delete(i.value);upd()});$('#b-ok').onchange=upd;upd();
+  $('#b-pay').onclick=async()=>{const n=cost([...cart]);$('#b-pay').disabled=true;$('#b-m').textContent='Открываю оплату…';const x=await api({a:'buy',items:[...cart],agree:true});
+    if(x.error||x.sum!==n){$('#b-m').textContent=x.error||'Цена изменилась: '+rub(x.sum)+'. Обновите приложение';$('#b-pay').disabled=false;return}ls('nv-order',x.token);location.href=x.url}}
+// После оплаты приложение само забирает код и открывает уроки
+let waiting=false;async function paid(){const t=KASSA&&ls('nv-order');if(!t||waiting)return;waiting=true;try{for(let i=0;i<8;i++){const x=await api({a:'order',token:t});if(x.code){const y=await openCode(x.code);if(y.ok.length)ls('nv-order',null);
+    dlg.innerHTML=`<div class="card"><h2>Спасибо за покупку!</h2><p>Ваш личный код. Сохраните его, чтобы включить уроки на втором устройстве:</p><p class="code">${esc(x.code)}</p><button id="cc">Скопировать код</button><p>${esc(y.msg)}</p><p class="soft">Заказ № ${x.id}</p></div><button class="main" id="dx" style="width:100%;margin-top:12px">К урокам</button>`;if(!dlg.open)dlg.showModal();$('#cc').onclick=()=>navigator.clipboard.writeText(x.code).then(()=>$('#cc').textContent='Скопировано',()=>{});$('#dx').onclick=()=>{dlg.close();go('lessons')};return}
+    if(x.error&&!x.net){ls('nv-order',null);return}await new Promise(r=>setTimeout(r,2500))}}finally{waiting=false}}
+paid();document.addEventListener('visibilitychange',()=>{if(!document.hidden)paid()});
 function progress(){
   const k=known(ALL),st=Object.keys(S.w).length;
   m.innerHTML=`<div class="stack"><h1>Успехи</h1><div class="nums"><div><b>${k}</b><span>выучено</span></div><div><b>${st-k}</b><span>учу сейчас</span></div><div><b>${S.days.length}</b><span>дней с занятиями</span></div></div>${weekRow()}
@@ -239,10 +266,13 @@ function progress(){
   <p class="soft">Слово считается выученным, когда вы вспомнили его на двух повторениях подряд.</p>
   <h2>Новых слов в день</h2><div class="pick">${[3,5,8,10].map(n=>`<button data-n="${n}" aria-pressed="${S.n==n}">${n}</button>`).join('')}</div>
   <button id="reset">Начать всё заново</button>
-  <p class="fine">Успехи хранятся только в этом телефоне. Неофициальное пособие к учебнику «Новый практический курс китайского языка».<br>Рисунки черт: Make Me a Hanzi, © 1999 Arphic Technology Co., Ltd., © 2016 Shaunak Kishore, <a href="https://hanziwriter.org/license.html" target="_blank" rel="noopener">Arphic Public License</a>. Записи слов: <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">Audio-CMN</a>, Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Записи обрезаны и выровнены по громкости, часть слов склеена из слогов.</p></div>`;
+  <p class="fine">Успехи хранятся только в этом телефоне. Приложение считает посещения и установки через Яндекс Метрику. Неофициальное пособие к учебнику «Новый практический курс китайского языка».<br>Рисунки черт: Make Me a Hanzi, © 1999 Arphic Technology Co., Ltd., © 2016 Shaunak Kishore, <a href="https://hanziwriter.org/license.html" target="_blank" rel="noopener">Arphic Public License</a>. Записи слов: <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">Audio-CMN</a>, Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Записи обрезаны и выровнены по громкости, часть слов склеена из слогов.</p></div>`;
   m.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.n=+b.dataset.n;save();const y=m.scrollTop;progress();m.scrollTop=y});
   const r=$('#reset');r.onclick=()=>{if(!r.dataset.y){r.dataset.y=1;r.textContent='Точно стереть все успехи?';r.classList.add('main');return}S={w:{},days:[],n:S.n,les:S.les,sess:null,newDay:0,newCount:0};save();progress()};
 }
 for(const t of['today','lessons','progress'])$('#n-'+t).onclick=()=>go(t);
-go('today');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});navigator.storage?.persist?.().catch(()=>{});for(const f of['alisa','syoma','fufu','fufu-strict','taxi','hotel'])new Image().src=f+'.jpg';
+go('today');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});// Яндекс Метрика: посещения и установки. Установка = первый запуск с иконки
+if(location.hostname=='nihaovibe.ru'&&navigator.onLine){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+  const Y=115679420;ym(Y,'init',{clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});if(alone&&!ls('nv-installed')){const os=ios?'iphone':/Android/.test(navigator.userAgent)?'android':'pc';ym(Y,'hit','/app/ustanovka/'+os,{title:'Приложение установлено: '+os});ym(Y,'reachGoal','app_install');ls('nv-installed','1')}}
+navigator.storage?.persist?.().catch(()=>{});for(const f of['alisa','syoma','fufu','fufu-strict','taxi','hotel'])new Image().src=f+'.jpg';
 }</script></body></html>
