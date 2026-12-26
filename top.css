@@ -34,3 +34,11 @@
 .set .pk{background:#fffdf7;color:#1d1413}.set .pk[aria-pressed=true]{background:#ffdcd6}
 @media(hover:hover){.set .btn:not([disabled]):hover{filter:brightness(1.08)}}
 .set .who img{width:150px;padding:14px 32px;border-radius:24px;background:#fff3dc}
+.getapp{display:block;background:#fdf8ea;color:#2b1d18;text-decoration:none;border-bottom:1px solid #d8c6a6}
+.getapp .w{display:flex;align-items:center;gap:12px;padding-block:10px}
+.getapp img{width:52px;height:52px;border-radius:13px;flex:none}
+.getapp .ga{flex:1;min-width:0;line-height:1.3}.getapp b{display:block;font-weight:600}.getapp small{display:block;font-size:14px;color:#6a554b}
+.getapp .gb{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:46px;padding:0 18px;border-radius:99px;background:#ffc928;font-weight:600}
+.getapp:focus-visible{outline:3px solid #9b2323;outline-offset:-3px}
+@media(hover:hover){.getapp:hover .gb{background:#ffb800}}
+@media(max-width:420px){.getapp .w{gap:10px}.getapp .gb{padding:0 14px}.getapp small{font-size:13px}}
