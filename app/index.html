@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>NihaoVibe: китайский каждый день, слова и пропись</title>
+<meta name="description" content="Бесплатное приложение для изучения китайских слов: карточки, пропись иероглифов, озвучка, повторение и тесты с Алисой, Сёмой и Фуфу.">
+<link rel="canonical" href="https://nihaovibe.ru/app/"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#f3e8d4"><meta name="apple-mobile-web-app-title" content="NihaoVibe">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&family=Noto+Serif+SC:wght@500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f3e8d4;--card:#fdf8ea;--ink:#2a1a17;--soft:#6b5348;--red:#9b2226;--line:#d9c4a3;--ok:#3f6b3a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:26px}p{margin:0}
+.zh{font-family:"Noto Serif SC","Songti SC",serif;font-weight:500}
+button,.btn{font:600 16px/1.2 Montserrat,system-ui,sans-serif;min-height:48px;padding:12px 20px;border-radius:26px;border:2px solid #8a6b57;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.main{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid #c98a2b;outline-offset:2px}
+[hidden]{display:none!important}
+a{color:var(--red)}
+#app{max-width:560px;height:100%;margin:auto;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{margin:0 -16px;display:block;width:calc(100% + 32px);aspect-ratio:97/43;object-fit:cover}
+.row{display:flex;gap:12px;align-items:center}.row>*{flex:1}
+.stack{display:grid;gap:14px;padding-top:18px}
+.soft{color:var(--soft);font-size:15px}
+.nums{display:flex;gap:24px}.nums b{font:700 38px/1 "Cormorant Garamond",serif;display:block;color:var(--red)}
+.nums span{font-size:14px;color:var(--soft)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px;color:var(--soft)}
+.week i{display:block;height:34px;border-radius:17px;background:#e7d7bb;margin-bottom:4px}.week .on{background:var(--red)}.week .now{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red)}
+nav{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;border:0;border-radius:0;color:var(--soft);font-size:15px;min-height:56px;padding:0}
+nav [aria-current=page]{color:var(--red);box-shadow:inset 0 3px var(--red)}
+.top{display:flex;gap:12px;align-items:center;padding:12px 0}
+.bar{flex:1;height:10px;border-radius:5px;background:#e2d0b0;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.x{min-height:44px;width:44px;padding:0;border:0;font-size:26px}
+.card{background:var(--card);border-radius:22px;padding:20px 16px;text-align:center;display:grid;gap:10px;justify-items:center}
+.boxes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.box{border:2px solid #b98f63;border-radius:4px;background:#fffdf5;touch-action:none;line-height:0}
+.py{font-weight:600;font-size:22px;color:var(--red)}.tr{font-size:19px;font-weight:500}
+.opts{display:grid;gap:10px}.opts button{background:var(--card);border-color:var(--line);border-radius:16px;min-height:56px;font-weight:500}
+.opts .good{background:var(--ok);border-color:var(--ok);color:#fff}.opts .bad{background:#f0cfc6;border-color:var(--red)}
+.opts.two{grid-template-columns:1fr 1fr}.opts.two button{font-size:28px;min-height:84px}
+.say{display:flex;gap:12px;align-items:center;min-height:72px}.say img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.lesson{background:var(--card);border-radius:22px;overflow:hidden}.lesson>a img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.lesson>div{padding:14px 16px 16px;display:grid;gap:10px}
+.words,.more{list-style:none;margin:0;padding:0}
+.words button{display:grid;grid-template-columns:92px 1fr 12px;gap:10px;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;text-align:left;font-weight:400;font-size:15px;justify-items:start}
+.words .zh{font-size:23px}.words b{display:block;color:var(--red);font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid #b98f63}.dot.mid{background:linear-gradient(90deg,#b98f63 50%,transparent 50%)}.dot.full{background:var(--ok);border-color:var(--ok)}
+.more a{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.more b{font:700 24px/1 "Cormorant Garamond",serif;color:var(--red)}.more small{display:block;color:var(--soft);font-size:14px}
+.pick{display:flex;gap:8px}.pick button{flex:1;padding:8px}.pick [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+dialog{border:0;border-radius:24px;padding:16px;width:min(420px,calc(100% - 24px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#2a1a17aa}
+.fin{width:210px;height:210px;border-radius:50%;object-fit:cover;margin:16px auto 0;display:block;border:5px solid var(--card)}
+.fine{font-size:13px;color:var(--soft)}
+</style></head><body>
+<div id="app"><main id="m" tabindex="-1"><img class="hero" src="hero.jpg" alt="Алиса, Сёма и Фуфу за партой"><div class="stack"><h1>Китайский на каждый день</h1></div></main>
+<nav id="nav" aria-label="Разделы"><button id="n-today">Сегодня</button><button id="n-lessons">Уроки</button><button id="n-progress">Успехи</button></nav></div>
+<dialog id="dlg" aria-label="Слово"></dialog>
+<script src="hanzi-writer.min.js"></script>
+<script>{
+const WORDS={"taxi": [{"h": "到", "p": "dào", "r": "прибыть, приехать", "id": "t1"}, {"h": "打车", "p": "dǎchē", "r": "ехать на такси", "id": "t2"}, {"h": "回", "p": "huí", "r": "возвращаться", "id": "t3"}, {"h": "家", "p": "jiā", "r": "семья, дом", "id": "t4"}, {"h": "上车", "p": "shàngchē", "r": "садиться в машину", "id": "t5"}, {"h": "真", "p": "zhēn", "r": "правда, действительно", "id": "t6"}, {"h": "师傅", "p": "shīfu", "r": "мастер (вежливо к водителю, рабочему)", "id": "t7"}, {"h": "停", "p": "tíng", "r": "остановиться; парковать", "id": "t8"}, {"h": "一下", "p": "yíxià", "r": "немного, разок (смягчает просьбу)", "id": "t9"}, {"h": "请问", "p": "qǐngwèn", "r": "скажите, пожалуйста", "id": "t10"}, {"h": "一共", "p": "yígòng", "r": "всего, вместе", "id": "t11"}, {"h": "多少", "p": "duōshao", "r": "сколько", "id": "t12"}, {"h": "钱", "p": "qián", "r": "деньги", "id": "t13"}, {"h": "元", "p": "yuán", "r": "юань (официально)", "id": "t14"}, {"h": "再见", "p": "zàijiàn", "r": "до свидания", "id": "t15"}, {"h": "出租车", "p": "chūzūchē", "r": "такси", "id": "t16"}, {"h": "坐", "p": "zuò", "r": "сидеть, садиться", "id": "t17"}, {"h": "司机", "p": "sījī", "r": "водитель", "id": "t18"}, {"h": "地址", "p": "dìzhǐ", "r": "адрес", "id": "t19"}, {"h": "附近", "p": "fùjìn", "r": "поблизости", "id": "t20"}, {"h": "远", "p": "yuǎn", "r": "далёкий", "id": "t21"}, {"h": "往", "p": "wǎng", "r": "в сторону, к", "id": "t22"}, {"h": "拐", "p": "guǎi", "r": "поворачивать", "id": "t23"}, {"h": "左边", "p": "zuǒbian", "r": "слева, левая сторона", "id": "t24"}, {"h": "右边", "p": "yòubian", "r": "справа, правая сторона", "id": "t25"}, {"h": "前边", "p": "qiánbian", "r": "впереди", "id": "t26"}, {"h": "红绿灯", "p": "hónglǜdēng", "r": "светофор", "id": "t27"}, {"h": "路口", "p": "lùkǒu", "r": "перекрёсток", "id": "t28"}, {"h": "堵车", "p": "dǔchē", "r": "пробка на дороге", "id": "t29"}, {"h": "下车", "p": "xiàchē", "r": "выходить из машины", "id": "t30"}, {"h": "发票", "p": "fāpiào", "r": "чек, квитанция", "id": "t31"}], "hotel": [{"h": "欢迎光临", "p": "huānyíng guānglín", "r": "добро пожаловать (гостям)", "id": "h1"}, {"h": "请", "p": "qǐng", "r": "просить, пожалуйста; приглашать", "id": "h2"}, {"h": "护照", "p": "hùzhào", "r": "загранпаспорт", "id": "h3"}, {"h": "给", "p": "gěi", "r": "давать; (кому)", "id": "h4"}, {"h": "房间", "p": "fángjiān", "r": "номер", "id": "h5"}, {"h": "楼", "p": "lóu", "r": "этаж; здание", "id": "h6"}, {"h": "帮", "p": "bāng", "r": "помогать", "id": "h7"}, {"h": "漂亮", "p": "piàoliang", "r": "красивый", "id": "h8"}, {"h": "一起", "p": "yìqǐ", "r": "вместе", "id": "h9"}, {"h": "吃饭", "p": "chīfàn", "r": "есть, обедать, ужинать", "id": "h10"}, {"h": "为什么", "p": "wèi shénme", "r": "почему", "id": "h11"}, {"h": "叫", "p": "jiào", "r": "звать, называться; звать кого-то", "id": "h12"}, {"h": "朋友", "p": "péngyou", "r": "друг", "id": "h13"}, {"h": "宾馆", "p": "bīnguǎn", "r": "гостиница", "id": "h14"}, {"h": "前台", "p": "qiántái", "r": "стойка регистрации", "id": "h15"}, {"h": "预订", "p": "yùdìng", "r": "бронировать", "id": "h16"}, {"h": "入住", "p": "rùzhù", "r": "заселяться", "id": "h17"}, {"h": "登记", "p": "dēngjì", "r": "регистрироваться", "id": "h18"}, {"h": "单人间", "p": "dānrénjiān", "r": "одноместный номер", "id": "h19"}, {"h": "双人间", "p": "shuāngrénjiān", "r": "двухместный номер", "id": "h20"}, {"h": "房卡", "p": "fángkǎ", "r": "карта-ключ от номера", "id": "h21"}, {"h": "钥匙", "p": "yàoshi", "r": "ключ", "id": "h22"}, {"h": "押金", "p": "yājīn", "r": "залог, депозит", "id": "h23"}, {"h": "住", "p": "zhù", "r": "жить (где-то)", "id": "h24"}, {"h": "层", "p": "céng", "r": "этаж (счётное слово)", "id": "h25"}, {"h": "电梯", "p": "diàntī", "r": "лифт", "id": "h26"}, {"h": "行李箱", "p": "xínglixiāng", "r": "чемодан", "id": "h27"}, {"h": "早饭", "p": "zǎofàn", "r": "завтрак", "id": "h28"}, {"h": "洗手间", "p": "xǐshǒujiān", "r": "туалет", "id": "h29"}, {"h": "无线网", "p": "wúxiànwǎng", "r": "вай-фай", "id": "h30"}, {"h": "退房", "p": "tuìfáng", "r": "выезжать из отеля, сдавать номер", "id": "h31"}]};
+const SITE='https://nihaovibe.ru/',BOOSTY='https://boosty.to/nihaovibe';
+const LESSONS={taxi:{t:'Вызов такси',z:'打车',img:'taxi.jpg',alt:'Алиса прощается с водителем такси'},hotel:{t:'Регистрация в отеле',z:'入住宾馆',img:'hotel.jpg',alt:'Алиса у стойки отеля'}};
+const BOOK=[['你最近怎么样','Как дела в последнее время?'],['你是哪国人','Из какой ты страны?'],['你们家有几口人','Сколько человек в вашей семье?'],['你明天几点有课','Во сколько у тебя завтра занятия?'],['祝你生日快乐','С днём рождения!'],['图书馆在食堂北边','Библиотека – к северу от столовой'],['苹果多少钱一斤','Сколько стоит полкило яблок?'],['我全身都不舒服','У меня всё тело болит'],['天气凉快了','Стало прохладнее'],['祝你圣诞快乐','С Рождеством!'],['我玩儿得非常高兴','Я отлично провёл время!'],['您要寄到哪儿','Куда вы хотите отправить посылку?'],['请您把姓名和手机号写在这儿','Напишите здесь имя и номер телефона'],['租的比买的便宜多了','Взять напрокат намного дешевле'],['中国画跟油画不一样','Китайская живопись не такая, как масляная'],['我是五岁开始学游泳的','Я начал учиться плавать в пять лет'],['你看过京剧没有','Смотрел пекинскую оперу?'],['我们爬上长城来了','Мы поднялись на Великую стену'],['汽车被我撞了','Я врезался в машину'],['请把电脑拿出来','Достаньте, пожалуйста, компьютер']];
+const ALL=[...WORDS.taxi,...WORDS.hotel],BY=Object.fromEntries(ALL.map(w=>[w.id,w]));
+const GAP=[0,1,2,4,8,16,30],KEY='nihaovibe-app-1';
+const $=s=>document.querySelector(s),m=$('#m'),dlg=$('#dlg');
+const day=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const pl=(n,a,b,c)=>n+' '+(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={w:{},days:[],n:5,les:'taxi',sess:null,newDay:0,newCount:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const snd=new Audio();const sounds=fetch('audio.json').then(r=>r.json()).catch(()=>({}));let AU={};sounds.then(d=>AU=d);
+const play=id=>{const go=()=>{if(!AU[id])return;snd.src='data:audio/mpeg;base64,'+AU[id];snd.play().catch(()=>{})};AU[id]?go():sounds.then(go)};
+// Установка на телефон
+const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;let ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(tab=='today'&&!$('#nav').hidden)today()});
+addEventListener('appinstalled',()=>{ask=null;if(tab=='today'&&!$('#nav').hidden)today()});
+const install=()=>{if(ask){ask.prompt();ask=null;return}dlg.innerHTML=`<div class="card" style="text-align:left;justify-items:start"><h2>Как установить</h2><p>${ios?'1. Откройте эту страницу в Safari.<br>2. Нажмите «Поделиться» (квадрат со стрелкой вверх). Если её не видно, сначала нажмите «…».<br>3. Выберите «На экран „Домой“» и нажмите «Добавить».':'1. Откройте эту страницу в Chrome.<br>2. Нажмите меню ⋮ вверху справа.<br>3. Выберите «Установить приложение» или «Добавить на главный экран».'}</p><p class="soft">После установки занимайтесь через иконку NihaoVibe: успехи в браузере и в приложении могут считаться отдельно.</p></div><button id="dx" style="width:100%;margin-top:12px">Понятно</button>`;dlg.showModal();$('#dx').onclick=()=>dlg.close()};
+const chars=fetch('chars.json').then(r=>r.json()).catch(()=>({}));
+const due=()=>ALL.filter(w=>S.w[w.id]&&S.w[w.id].d<=day());
+const fresh=()=>{const o=S.les=='taxi'?['taxi','hotel']:['hotel','taxi'];return o.flatMap(l=>WORDS[l]).filter(w=>!S.w[w.id])};
+const left=()=>Math.max(0,S.n-(S.newDay==day()?S.newCount:0));
+const streak=()=>{let d=day(),n=0;if(!S.days.includes(d))d--;while(S.days.includes(d)){n++;d--}return n};
+const known=l=>l.filter(w=>(S.w[w.id]?.b||0)>=3).length;
+const grade=(id,ok)=>{const o=S.w[id]||{b:0};o.b=ok?Math.min(6,o.b+1):1;o.d=day()+GAP[o.b];S.w[id]=o;save()};
+
+// Клетки прописи: показать порядок черт или написать самому
+function boxes(el,w,note){
+  const cs=[...w.h],size=Math.min(210,Math.floor((Math.min(innerWidth,560)-112-(cs.length>2?2:cs.length-1)*8)/Math.min(cs.length,3)));let run=0;
+  el.innerHTML=cs.map(()=>`<div class="box" style="width:${size+4}px;height:${size+4}px"></div>`).join('');
+  const ws=[...el.children].map((b,i)=>HanziWriter.create(b,cs[i],{width:size,height:size,padding:size*.07,strokeColor:'#2a1a17',outlineColor:'#e2d8cb',drawingColor:'#9b2226',highlightColor:'#c98a2b',drawingWidth:size/9,strokeAnimationSpeed:1.6,delayBetweenStrokes:90,charDataLoader:(c,done,err)=>chars.then(d=>d[c]?done(d[c]):err())}));
+  return{async show(){const r=++run;ws.forEach(x=>x.cancelQuiz());for(const x of ws)x.hideCharacter({duration:0});for(const x of ws){if(r!=run)return;await x.animateCharacter()}},
+    async write(){const r=++run;for(const x of ws){x.cancelQuiz();x.hideCharacter({duration:0});x.showOutline()}
+      for(let i=0;i<ws.length;i++){if(r!=run)return;note(cs.length>1?`Пишите пальцем иероглиф ${i+1} из ${cs.length}`:'Пишите пальцем по серому контуру');
+        await new Promise(k=>ws[i].quiz({showHintAfterMisses:2,onMistake:()=>note('Не та черта. Попробуйте ещё раз'),onCorrectStroke:s=>note(s.strokesRemaining?'Верно! Осталось: '+pl(s.strokesRemaining,'черта','черты','черт'):'Верно!'),onComplete:k}))}
+      if(r==run){note('Получилось! Слово написано');play(w.id)}}};
+}
+function wordCard(root,w,anim){
+  root.innerHTML=`<div class="card"><div class="boxes"></div><p class="py">${w.p}</p><p class="tr">${w.r}</p><p class="soft" role="status"></p><div class="row" style="width:100%"><button class="b-say">Послушать</button><button class="b-wr">Написать</button></div></div>`;
+  const st=root.querySelector('[role=status]'),b=boxes(root.querySelector('.boxes'),w,t=>st.textContent=t);
+  root.querySelector('.b-say').onclick=()=>play(w.id);root.querySelector('.b-wr').onclick=()=>b.write();
+  if(anim)b.show();
+}
+let tab='today';
+function go(t){tab=t;$('#nav').hidden=false;for(const b of $('#nav').children)b.id=='n-'+t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');({today,lessons,progress})[t]();m.scrollTop=0}
+function weekRow(){const t=new Date(),now=day(),mon=now-(t.getDay()+6)%7;return `<div class="week">${['пн','вт','ср','чт','пт','сб','вс'].map((n,i)=>`<div><i class="${S.days.includes(mon+i)?'on':''} ${mon+i==now?'now':''}"></i>${n}</div>`).join('')}</div>`}
+function today(){
+  const d=Math.min(due().length,15),f=Math.min(left(),fresh().length),done=S.days.includes(day());
+  const go1=S.sess?'Продолжить занятие':d+f?'Начать занятие':fresh().length?'Взять ещё '+pl(Math.min(S.n,fresh().length),'слово','слова','слов'):'';
+  m.innerHTML=`<img class="hero" src="hero.jpg" alt="Алиса, Сёма и Фуфу за партой"><div class="stack">
+  <h1>${done&&!(d+f)?'На сегодня всё готово!':'Китайский на каждый день'}</h1>
+  <div class="nums"><div><b>${f}</b><span>новые</span></div><div><b>${d}</b><span>повторить</span></div><div><b>${streak()}</b><span>дней подряд</span></div></div>
+  ${go1?`<button class="main" id="start">${go1}</button>`:'<p>Все бесплатные слова уже в работе. Загляните завтра на повторение.</p>'}
+  ${alone?'':'<button id="inst">Установить на телефон</button>'}
+  ${weekRow()}
+  <p class="soft">Новые слова из урока:</p><div class="pick">${Object.entries(LESSONS).map(([k,l])=>`<button data-l="${k}" aria-pressed="${S.les==k}">${k=='taxi'?'Такси':'Отель'}</button>`).join('')}</div></div>`;
+  if(!alone)$('#inst').onclick=install;
+  if(go1)$('#start').onclick=()=>{if(!S.sess)begin(!(d+f));step()};
+  m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.les=b.dataset.l;save();const y=m.scrollTop;today();m.scrollTop=y});
+}
+function begin(extra){
+  const rev=mix(due()).slice(0,15),nw=fresh().slice(0,extra?S.n:left()),ids=[...rev,...nw].map(w=>w.id);
+  S.sess={i:0,ok:0,bad:0,nw:nw.length,q:[...rev.map(w=>({id:w.id,k:'rev'})),...nw.map(w=>({id:w.id,k:'new'})),...mix(ids).slice(0,8).map((id,i)=>({id,k:'test',t:i%3}))]};save();
+}
+function next(){S.sess.i++;save();step()}
+function step(){
+  const s=S.sess;if(s.i>=s.q.length)return finish();
+  const it=s.q[s.i],w=BY[it.id];$('#nav').hidden=true;
+  m.innerHTML=`<div class="top"><button class="x" id="quit" aria-label="Выйти из занятия">×</button><div class="bar"><i style="width:${s.i/s.q.length*100}%"></i></div></div><div id="s" class="stack" style="padding-top:0"></div>`;m.scrollTop=0;
+  $('#quit').onclick=()=>go('today');const el=$('#s');
+  if(it.k=='new'){
+    el.innerHTML='<h2>Новое слово</h2><div id="c"></div><button class="main" id="nx">Дальше</button>';wordCard($('#c'),w,true);play(w.id);
+    $('#nx').onclick=()=>{if(!S.w[w.id]){grade(w.id,true);if(S.newDay!=day()){S.newDay=day();S.newCount=0}S.newCount++}next()};
+  }else if(it.k=='rev'){
+    el.innerHTML=`<h2>Помните это слово?</h2><div id="c"><div class="card"><p class="zh" style="font-size:${w.h.length>2?60:92}px;line-height:1.25">${w.h}</p></div></div><div id="a"><button class="main" id="sh" style="width:100%">Показать ответ</button></div>`;
+    $('#sh').onclick=()=>{wordCard($('#c'),w,true);play(w.id);$('#a').innerHTML='<div class="row"><button id="no">Не помню</button><button class="main" id="yes">Помню</button></div>';
+      $('#yes').onclick=()=>{if(!it.again)grade(w.id,true);next()};$('#no').onclick=()=>{grade(w.id,false);s.q.splice(Math.min(s.i+4,s.q.length),0,{id:w.id,k:'rev',again:1});next()}};
+  }else test(el,it,w,s);
+}
+function test(el,it,w,s){
+  const pool=mix(ALL.filter(x=>x.id!=w.id&&x.r!=w.r&&x.h!=w.h&&x.id[0]==w.id[0])).slice(0,3),o=mix([w,...pool]),zh=it.t>0;
+  el.innerHTML=(it.t==0?`<h2>Что это значит?</h2><div class="card"><p class="zh" style="font-size:${w.h.length>2?52:76}px;line-height:1.25">${w.h}</p></div>`:it.t==1?`<h2>Какое слово звучит?</h2><div class="card"><button id="again">Послушать ещё раз</button></div>`:`<h2>Как это по-китайски?</h2><div class="card"><p class="tr">${w.r}</p></div>`)
+   +`<div class="opts ${zh?'two':''}">${o.map(x=>`<button data-id="${x.id}" class="${zh?'zh':''}">${zh?x.h:x.r}</button>`).join('')}</div><div id="r" role="status"></div>`;
+  if(it.t==1){play(w.id);$('#again').onclick=()=>play(w.id)}
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.id==w.id;el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.id==w.id)x.classList.add('good')});
+    if(!ok)b.classList.add('bad');play(w.id);
+    if(!it.again){ok?s.ok++:s.bad++;if(!ok){grade(w.id,false);s.q.push({...it,again:1})}}else if(!ok)s.q.push({...it});
+    const who=ok?mix([['alisa.jpg','Верно! Алиса рада за вас'],['syoma.jpg','Точно! Сёма одобряет']])[0]:['fufu-strict.jpg','Фуфу хмурится. Повторим ещё раз'];
+    $('#r').innerHTML=`<div class="say"><img src="${who[0]}" alt=""><p><b>${who[1]}</b><br>${w.h} ${w.p} – ${w.r}</p></div><button class="main" id="nx" style="width:100%;margin-top:10px">Дальше</button>`;
+    $('#nx').onclick=next;$('#nx').scrollIntoView({block:'end'});save();
+  });
+}
+function finish(){
+  const s=S.sess;if(!S.days.includes(day()))S.days.push(day());S.sess=null;save();$('#nav').hidden=false;
+  const n=streak();
+  m.innerHTML=`<img class="fin" src="${s.bad>s.ok?'fufu.jpg':'alisa.jpg'}" alt=""><div class="stack" style="text-align:center"><h1>${s.bad?'Занятие пройдено!':'Без единой ошибки!'}</h1><p>${s.nw?'Новых слов: '+s.nw+'. ':''}В тесте верно с первого раза: ${s.ok} из ${s.ok+s.bad}.</p><p><b>${pl(n,'день','дня','дней')} подряд.</b> Приходите завтра, и серия продолжится.</p>${weekRow()}<button class="main" id="ok">Готово</button></div>`;
+  m.scrollTop=0;$('#ok').onclick=()=>go('today');
+}
+function lessons(){
+  m.innerHTML=`<div class="stack"><h1>Уроки</h1>${Object.entries(LESSONS).map(([k,l])=>`<section class="lesson"><a href="${SITE+k}.html" target="_blank" rel="noopener" aria-label="Смотреть мультик на сайте: ${l.t}"><img src="${l.img}" alt="${l.alt}"></a><div><h2>${l.t} <span class="zh">${l.z}</span></h2><p class="soft">Бесплатно. ${pl(WORDS[k].length,'слово','слова','слов')}, выучено ${known(WORDS[k])}</p><a class="btn" href="${SITE+k}.html" target="_blank" rel="noopener">Мультик и грамматика на сайте</a><details><summary style="min-height:44px;padding:10px 0;font-weight:600;cursor:pointer">Все слова</summary><ul class="words">${WORDS[k].map(w=>{const b=S.w[w.id]?.b||0;return `<li><button data-w="${w.id}"><span class="zh">${w.h}</span><span><b>${w.p}</b>${w.r}</span><span class="dot ${b>2?'full':b?'mid':''}" role="img" aria-label="${b>2?'выучено':b?'учу':'новое'}"></span></button></li>`}).join('')}</ul></details></div></section>`).join('')}
+  <h2>Уроки к учебнику НПККЯ</h2><p class="soft">«Новый практический курс китайского языка», 3 издание. Уроки открываются после покупки.</p><a class="btn main" href="${BOOSTY}" target="_blank" rel="noopener">Купить на Boosty</a>
+  <ul class="more">${BOOK.map((b,i)=>`<li><a href="${SITE}u${String(i+1).padStart(2,'0')}.html" target="_blank" rel="noopener"><b>${i+1}</b><span><span class="zh">${b[0]}</span><small>${b[1]}</small></span></a></li>`).join('')}</ul></div>`;
+  m.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{dlg.innerHTML='<div id="d"></div><button id="dx" style="width:100%;margin-top:12px">Закрыть</button>';dlg.showModal();wordCard($('#d'),BY[b.dataset.w],true);play(b.dataset.w);$('#dx').onclick=()=>dlg.close()});
+}
+function progress(){
+  const k=known(ALL),st=Object.keys(S.w).length;
+  m.innerHTML=`<div class="stack"><h1>Успехи</h1><div class="nums"><div><b>${k}</b><span>выучено</span></div><div><b>${st-k}</b><span>учу сейчас</span></div><div><b>${S.days.length}</b><span>дней с занятиями</span></div></div>${weekRow()}
+  ${Object.entries(LESSONS).map(([id,l])=>{const a=WORDS[id];return `<div><p style="margin-bottom:6px"><b>${l.t}</b>: ${known(a)} из ${a.length}</p><div class="bar"><i style="width:${known(a)/a.length*100}%"></i></div></div>`}).join('')}
+  <p class="soft">Слово считается выученным, когда вы вспомнили его на двух повторениях подряд.</p>
+  <h2>Новых слов в день</h2><div class="pick">${[3,5,8,10].map(n=>`<button data-n="${n}" aria-pressed="${S.n==n}">${n}</button>`).join('')}</div>
+  <button id="reset">Начать всё заново</button>
+  <p class="fine">Успехи хранятся только в этом телефоне. Неофициальное пособие к учебнику «Новый практический курс китайского языка».<br>Рисунки черт: Make Me a Hanzi, © 1999 Arphic Technology Co., Ltd., © 2016 Shaunak Kishore, <a href="https://hanziwriter.org/license.html" target="_blank" rel="noopener">Arphic Public License</a>. Записи слов: <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">Audio-CMN</a>, Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Записи обрезаны и выровнены по громкости, часть слов склеена из слогов.</p></div>`;
+  m.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.n=+b.dataset.n;save();const y=m.scrollTop;progress();m.scrollTop=y});
+  const r=$('#reset');r.onclick=()=>{if(!r.dataset.y){r.dataset.y=1;r.textContent='Точно стереть все успехи?';r.classList.add('main');return}S={w:{},days:[],n:S.n,les:S.les,sess:null,newDay:0,newCount:0};save();progress()};
+}
+for(const t of['today','lessons','progress'])$('#n-'+t).onclick=()=>go(t);
+go('today');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.().catch(()=>{});for(const f of['alisa','syoma','fufu','fufu-strict','taxi','hotel'])new Image().src=f+'.jpg';
+}</script></body></html>
