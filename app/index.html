@@ -133,10 +133,11 @@ async function full(k){const f=$('#full');f.hidden=false;f.innerHTML='<button id
   $('#fm').remove();const n=document.createElement('iframe');n.title=LESSONS[k].t;n.allow='autoplay; fullscreen';n.srcdoc=h;f.append(n)}
 // Установка на телефон
 const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;let ask=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(tab=='today'&&!$('#nav').hidden)today()});
-addEventListener('appinstalled',()=>{ask=null;if(tab=='today'&&!$('#nav').hidden)today()});
+const redraw=()=>{if(tab=='today'&&!$('#nav').hidden&&!dlg.open){const y=m.scrollTop;today();m.scrollTop=y}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;redraw()});
+addEventListener('appinstalled',()=>{ask=null;redraw()});
 // Instagram, TikTok и другие открывают сайт внутри себя: оттуда приложение не ставится
-const inApp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|VKClient|VKAndroidApp|Line\//i.test(navigator.userAgent);
+const inApp=ios&&/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|VKClient|VKAndroidApp|Line\//i.test(navigator.userAgent);
 // Instagram, Facebook и Threads на айфоне не дают странице открыть Safari. Выход один: меню «…» вверху справа
 const meta=ios&&/Instagram|FBAN|FBAV|FB_IAB|Barcelona/i.test(navigator.userAgent);
 const OUT=ios?'x-safari-https://nihaovibe.ru/app/':'intent://nihaovibe.ru/app/?install#Intent;scheme=https;package=com.android.chrome;end';
@@ -149,9 +150,14 @@ const SH='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="cu
 const point=()=>{$('#tip')?.remove();const u=navigator.userAgent,top=meta||/CriOS|FxiOS|EdgiOS|YaBrowser/.test(u)||!/iPhone/.test(u),nw=+(u.match(/Version\/(\d+)/)||[])[1]>=26,t=document.createElement('div');t.id='tip';t.setAttribute('role','status');t.className=top?'up':nw?'right':'mid';
   t.innerHTML=`<button id="tx" aria-label="Закрыть">×</button>${meta?'<p>Нажмите <b class="k">…</b> вверху</p><p>и выберите <b>«Открыть во внешнем браузере»</b></p>':`<p>${top||!nw?`Нажмите <b class="k">${SH}</b>`:`Нажмите <b class="k">…</b> и <b class="k">${SH}</b>`}</p><p>и выберите <b>«На экран „Домой“»</b></p><p class="nt">Не видно? Раскройте список до конца</p>`}<i class="arr" aria-hidden="true"><svg width="54" height="64" viewBox="0 0 54 64"><path d="M27 4v44M8 32l19 24 19-24" fill="none" stroke="#e0313a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>`;
   document.body.append(t);$('#tx').onclick=()=>t.remove()};
-const install=()=>{if(meta){try{history.replaceState(null,'','?steps')}catch(e){}return point()}if(inApp)return jump();if(ask){ask.prompt();ask=null;return}if(ios)return point();const I=p=>`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9b2226" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`,dots=v=>I([5,12,19].map(n=>`<circle cx="${v?12:n}" cy="${v?n:12}" r="1.6" fill="#9b2226"/>`).join('')),plus=I('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>');
-  const st=ios?[[I('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),'Нажмите <b>«Поделиться»</b>. Если её не видно, сначала нажмите «…»'],[plus,'Выберите <b>«На экран „Домой“»</b>'],[I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),'Нажмите <b>«Добавить»</b>']]:[[dots(1),'Нажмите <b>⋮</b> вверху справа'],[plus,'Выберите <b>«Установить приложение»</b> или «Добавить на главный экран»']];
-  dlg.innerHTML=`<div class="card" style="text-align:left;justify-items:stretch"><h2>Осталось ${st.length} нажатия</h2>${st.map(x=>`<div class="step">${x[0]}<p>${x[1]}</p></div>`).join('')}<p class="soft">Потом открывайте NihaoVibe с иконки на экране.</p></div><button id="dx" style="width:100%;margin-top:12px">Понятно</button>`;dlg.showModal();$('#dx').onclick=()=>dlg.close()};
+const install=()=>{if(meta){try{history.replaceState(null,'','?steps')}catch(e){}return point()}if(inApp)return jump();if(ask){const x=ask;ask=null;x.prompt();return}if(ios)return point();android()};
+// Android: никаких окон с инструкциями. Кнопка видна, только когда она сразу ставит приложение:
+// в Chrome – когда он готов к установке; из Instagram и других браузеров – открывает Chrome
+const droid=/Android/.test(navigator.userAgent),away=droid&&/; wv\)|Instagram|FB_IAB|FBAV|TikTok|musical_ly|VKAndroidApp|SamsungBrowser|YaBrowser|OPR\/|Firefox|MiuiBrowser|HuaweiBrowser/i.test(navigator.userAgent);
+const canInst=()=>!alone&&(!droid||!!ask||away);
+const android=()=>{if(away){location.href='intent://nihaovibe.ru/app/#Intent;scheme=https;package=com.android.chrome;end';return}
+  if(droid)return;
+  dlg.innerHTML=`<div class="card" style="text-align:left;justify-items:start"><h2>Как установить</h2><p>Откройте эту страницу в Chrome на телефоне и нажмите «Установить на телефон».</p></div><button id="dx" style="width:100%;margin-top:12px">Понятно</button>`;dlg.showModal();$('#dx').onclick=()=>dlg.close()};
 const chars=fetch('chars.json').then(r=>r.json()).catch(()=>({}));
 const han=h=>[...h].filter(c=>/\p{Script=Han}/u.test(c)),CD={};
 const charData=z=>CD[z]??=chars.then(d=>d[z]||fetch('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/'+encodeURIComponent(z)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})).catch(()=>{delete CD[z];return null});
@@ -191,10 +197,10 @@ function today(){
   <h1>${done&&!(d+f)?'На сегодня всё готово!':'Китайский на каждый день'}</h1>
   <div class="nums"><div><b>${f}</b><span>новые</span></div><div><b>${d}</b><span>повторить</span></div><div><b>${streak()}</b><span>дней подряд</span></div></div>
   ${go1?`<button class="main" id="start">${go1}</button>`:'<p>Все слова открытых уроков уже в работе. Загляните завтра на повторение.</p>'}
-  ${alone?'':'<button id="inst"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20.5h16"/></svg>Установить на телефон</button>'}
+  ${!canInst()?'':'<button id="inst"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20.5h16"/></svg>Установить на телефон</button>'}
   ${weekRow()}
   <label class="soft" for="les">Новые слова из урока:</label><select id="les">${opened().map(k=>`<option value="${k}" ${S.les==k?'selected':''}>${LESSONS[k].n?LESSONS[k].n+'. ':''}${LESSONS[k].t}</option>`).join('')}</select></div>`;
-  if(!alone)$('#inst').onclick=install;
+  if($('#inst'))$('#inst').onclick=install;
   if(go1)$('#start').onclick=()=>{if(!S.sess)begin(!(d+f));step()};
   $('#les').onchange=e=>{S.les=e.target.value;save();const y=m.scrollTop;today();m.scrollTop=y};
 }
