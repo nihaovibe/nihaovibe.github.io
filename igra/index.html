@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодняя игра NihaoVibe</title>
+<link rel="canonical" href="https://nihaovibe.ru/igra/"><link rel="icon" href="../avatar.jpg"><meta property="og:title" content="Новогодняя игра: Алиса перепутала слова!"><meta property="og:description" content="Сопоставь иероглифы и перевод: 3 уровня, от слов до новогодних пожеланий."><meta property="og:image" content="https://nihaovibe.ru/school.jpg"><meta name="description" content="Новогодняя игра NihaoVibe: сопоставьте китайские иероглифы и перевод. 3 уровня: новогодние слова, праздник в Китае, пожелания.">
+<meta name="claude:search" content="Новогодняя игра NihaoVibe: слева китайские иероглифы с пиньинем, справа перевод на русский вперемешку. Нужно нажать слово и его перевод: верная пара загорается синим, неверная красным. Три уровня, от простых слов к новогодним пожеланиям, в тёплом бежевом стиле. Игра на сопоставление, matching game для изучения китайского.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&text=%E6%96%B0%E5%B9%B4%E7%A4%BC%E7%89%A9%E9%A5%BA%E5%AD%90%E7%83%9F%E8%8A%B1%E7%BA%A2%E5%8C%85%E5%9C%A3%E8%AF%9E%E6%A0%91%E6%98%A5%E8%8A%82%E7%81%AF%E7%AC%BC%E8%81%94%E9%9E%AD%E7%82%AE%E5%A4%9C%E9%A5%AD%E9%9B%AA%E4%BA%BA%E5%BF%AB%E4%B9%90%E4%B8%87%E4%BA%8B%E5%A6%82%E6%84%8F%E8%BA%AB%E4%BD%93%E5%81%A5%E5%BA%B7%E6%81%AD%E5%96%9C%E5%8F%91%E8%B4%A2%E6%9C%89%E4%BD%99%E7%A5%9D%E4%BD%A0%E5%B9%B8%E7%A6%8F&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Unbounded;src:url(../unbounded-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unbounded;src:url(../unbounded-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026}
+@font-face{font-family:Golos;src:url(../golos-text-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;src:url(../golos-text-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0020-007E,U+00AB,U+00BB,U+2013-2014,U+2018-201E,U+2026}
+:root{color-scheme:light;--bg:#fff7e6;--card:#fff;--ink:#1d1413;--soft:#6a554b;--line:#eadcc6;--gold:#ffd400;--sel:#fff1a8;
+--red:#c81f27;--redbg:#fde2df;--blue:#2266d4;--bluebg:#e1ecff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Golos,"Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:8px;font:800 17px Unbounded,system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font:700 18px "Noto Sans SC",sans-serif}
+.logo img{width:38px;height:38px;border-radius:50%}
+.pill{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--card)}
+header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+header svg{flex:none;width:58px;height:76px}
+h1{font:800 clamp(24px,6.2vw,38px)/1.1 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{margin:6px 0 0;color:var(--soft);font-size:15px}
+.steps{display:flex;gap:8px;margin:14px 0 8px}
+.steps span{flex:1;height:8px;border-radius:8px;background:var(--line)}
+.steps span.on{background:var(--gold)}.steps span.done{background:var(--blue)}
+.lvl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-weight:800}
+.lvl small{font-weight:700;color:var(--soft);font-size:14px}
+.say{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;margin:10px 0 14px}
+.say b{color:var(--red)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.col{display:grid;gap:10px;align-content:start}
+.col h2{margin:0;font-size:14px;color:var(--soft);font-weight:700;text-align:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.it{min-height:68px;width:100%;padding:8px 10px;border-radius:16px;border:2.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2;transition:transform .12s,background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.it:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hz{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(22px,6vw,30px);font-weight:700;letter-spacing:1px}
+.long .hz{font-size:clamp(19px,5vw,26px)}
+.py{font-size:14px;color:var(--soft);font-weight:700;margin-top:2px}
+.ru{font-size:16px;font-weight:700}
+.it.sel{background:var(--sel);border-color:#e0b400;transform:scale(1.03)}
+.it.ok{background:var(--bluebg);border-color:var(--blue);cursor:default}
+.it.ok .py{color:var(--blue)}
+.it.bad{background:var(--redbg);border-color:var(--red);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--soft);font-weight:700}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.win{background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:22px 18px;text-align:center}
+.win h2{font:800 clamp(22px,6vw,32px)/1.15 Unbounded,system-ui,sans-serif;margin:6px 0}
+.win .big{font-family:"Noto Sans SC",sans-serif;font-size:clamp(34px,10vw,52px);color:var(--red);font-weight:700}
+.stars{font-size:34px;letter-spacing:4px;color:#e0a800}
+.btn{display:inline-block;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--gold);color:var(--ink);font-weight:800;font-size:17px;margin:8px 4px 0;text-decoration:none}
+.btn.red{background:var(--red);color:#fff}
+.btn.alt{background:transparent;border:2.5px solid var(--line)}
+.trainer{margin-top:18px;padding-top:14px;border-top:2px dashed var(--line)}
+.foot{text-align:center;color:var(--soft);font-size:14px;margin-top:22px}
+.foot a{color:var(--red);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="logo" href="../"><img src="../avatar.jpg" alt="" width="38" height="38">NihaoVibe</a><a class="pill" href="../app/">Приложение</a></div>
+<header>
+<svg viewBox="0 0 64 84" aria-hidden="true"><line x1="32" y1="0" x2="32" y2="12" stroke="#c98a1b" stroke-width="3"/><rect x="20" y="10" width="24" height="7" rx="3" fill="#c98a1b"/><ellipse cx="32" cy="42" rx="27" ry="26" fill="#d93a2f"/><path d="M32 16v52M18 20c-8 14-8 30 0 44M46 20c8 14 8 30 0 44" stroke="#a8241c" stroke-width="2" fill="none"/><text x="32" y="51" text-anchor="middle" font-size="24" font-weight="700" fill="#ffd98a" font-family="Noto Sans SC,sans-serif">年</text><rect x="20" y="67" width="24" height="7" rx="3" fill="#c98a1b"/><path d="M28 74v10M32 74v10M36 74v10" stroke="#c98a1b" stroke-width="2"/></svg>
+<div>
+<h1>Алиса перепутала слова!</h1>
+<p class="sub">Новогодняя игра NihaoVibe: найдите пары</p>
+</div>
+</header>
+<div id="app"></div>
+<p class="foot">NihaoVibe: учим китайский с Алисой, Сёмой и Фуфу. <a href="../">Тренажёр иероглифов</a></p>
+</main>
+<script>
+{
+const LEVELS=[
+ {name:'Новогодние слова',say:'Ой! Я готовила слова к празднику и всё перепутала. Поможете найти, где какой перевод?',pairs:[
+  ['新年','xīnnián','Новый год'],['礼物','lǐwù','подарок'],['饺子','jiǎozi','пельмени'],
+  ['烟花','yānhuā','фейерверк'],['红包','hóngbāo','красный конверт с деньгами'],['圣诞树','shèngdànshù','ёлка']]},
+ {name:'Праздник в Китае',say:'Ура, получилось! А теперь слова посложнее: как встречают Новый год в Китае.',pairs:[
+  ['春节','chūnjié','Праздник весны (китайский Новый год)'],['灯笼','dēnglong','фонарик'],['鞭炮','biānpào','хлопушки'],
+  ['春联','chūnlián','парные надписи на дверь'],['年夜饭','niányèfàn','новогодний ужин'],['雪人','xuěrén','снеговик']]},
+ {name:'Пожелания',say:'Последний уровень! Это новогодние пожелания. Их можно сказать друзьям из Китая.',long:1,pairs:[
+  ['新年快乐','xīnnián kuàilè','С Новым годом!'],['身体健康','shēntǐ jiànkāng','Крепкого здоровья!'],['恭喜发财','gōngxǐ fācái','Желаю богатства!'],
+  ['万事如意','wànshì rúyì','Пусть всё идёт как задумано!'],['年年有余','niánnián yǒu yú','Достатка из года в год!'],['祝你幸福','zhù nǐ xìngfú','Желаю тебе счастья!']]}
+];
+const $=id=>document.getElementById(id);
+const app=$('app');
+const shuffle=n=>{let a=[...Array(n).keys()];do{for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a.every((v,i)=>v===i));return a};
+let S,sel=null,busy=false;
+const fresh=(lvl=0,total=0)=>({lvl,order:shuffle(LEVELS[lvl].pairs.length),done:[],miss:0,total,phase:'play'});
+const save=()=>S;
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const steps=()=>'<div class="steps">'+LEVELS.map((_,i)=>`<span class="${i<S.lvl||S.phase==='final'?'done':i===S.lvl?'on':''}"></span>`).join('')+'</div>';
+function render(){
+ sel=null;
+ const L=LEVELS[S.lvl];
+ if(S.phase==='final'){
+  const m=S.total,st=m===0?3:m<=4?2:1;
+  app.innerHTML=steps()+`<div class="win"><div class="big">新年快乐!</div><h2>Алиса спасена!</h2><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><p>Вы прошли все 3 уровня${m?`, ошибок: ${m}`:' без единой ошибки'}. Алиса говорит вам 谢谢 (xièxie), спасибо!</p><button class="btn" id="again">Сыграть ещё раз</button><div class="trainer"><p>Хотите запомнить эти иероглифы надолго? В тренажёре NihaoVibe есть истории для запоминания, порядок черт и озвучка.</p><a class="btn red" href="../">Открыть тренажёр</a><a class="btn alt" href="../app/">Скачать приложение</a></div></div>`;
+  $('again').onclick=()=>{S=fresh();render()};
+  return;
+ }
+ if(S.phase==='levelwin'){
+  const n=S.miss;
+  app.innerHTML=steps()+`<div class="win"><div class="stars">${n===0?'★★★':n<=2?'★★☆':'★☆☆'}</div><h2>Уровень ${S.lvl+1} пройден!</h2><p>${n?`Ошибок: ${n}. Неплохо!`:'Ни одной ошибки, вот это да!'}</p><button class="btn" id="next">Уровень ${S.lvl+2} →</button></div>`;
+  $('next').onclick=()=>{S=fresh(S.lvl+1,S.total);render()};
+  return;
+ }
+ app.innerHTML=steps()+`<div class="lvl">Уровень ${S.lvl+1} из 3: ${L.name}<small>Найдено ${S.done.length} из ${L.pairs.length}</small></div>
+ <div class="say"><b>Алиса:</b> ${L.say}</div>
+ <div class="board${L.long?' long':''}"><div class="col"><h2>Иероглифы</h2>${L.pairs.map((p,i)=>`<button class="it${S.done.includes(i)?' ok':''}" data-s="l" data-i="${i}"><span class="hz">${p[0]}</span><span class="py">${p[1]}</span></button>`).join('')}</div>
+ <div class="col"><h2>Перевод</h2>${S.order.map(i=>`<button class="it${S.done.includes(i)?' ok':''}" data-s="r" data-i="${i}"><span class="ru">${L.pairs[i][2]}</span></button>`).join('')}</div></div>
+ <div class="legend"><span><i style="background:var(--blue)"></i>синий: верно</span><span><i style="background:var(--red)"></i>красный: ошибка</span></div>`;
+}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('.it');if(!b||busy||S.phase!=='play')return;
+ const s=b.dataset.s,i=+b.dataset.i;if(S.done.includes(i))return;
+ if(!sel||sel.s===s){
+  app.querySelectorAll('.it.sel').forEach(x=>x.classList.remove('sel'));
+  if(sel&&sel.b===b){sel=null;return}
+  b.classList.add('sel');sel={s,i,b};return;
+ }
+ const a=sel.b;sel=null;a.classList.remove('sel');
+ if(a.dataset.i===b.dataset.i){
+  a.classList.add('ok');b.classList.add('ok');S.done.push(i);
+  const L=LEVELS[S.lvl];
+  app.querySelector('.lvl small').textContent=`Найдено ${S.done.length} из ${L.pairs.length}`;
+  if(S.done.length===L.pairs.length){
+   busy=true;setTimeout(()=>{busy=false;if(S.lvl===LEVELS.length-1)S.phase='final';else S.phase='levelwin';render()},700);
+  }
+ }else{
+  S.miss++;S.total++;busy=true;
+  a.classList.add('bad');b.classList.add('bad');
+  setTimeout(()=>{a.classList.remove('bad');b.classList.remove('bad');busy=false},750);
+ }
+});
+const start=d=>{S=d&&d.order&&LEVELS[d.lvl]?d:fresh();render()};
+window.claude?.hot?.snapshot?.(save);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+<script src="../metrika.js"></script>
+</body>
+</html>
