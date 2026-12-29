@@ -124,3 +124,9 @@ section.s{padding-top:20px}
 .film .cap b,.film .cap i{display:inline}
 .hero .hg .sheet .row .btn{font-size:13.5px;padding:4px 8px;white-space:nowrap}
 }
+/* прежняя обложка с названием, целиком */
+@media(max-width:760px){
+.hero .brand-hero{width:calc(100% - 20px);margin:10px auto;border-radius:12px;overflow:hidden}
+.hero .brand-hero-link img{aspect-ratio:auto!important;height:auto!important;width:100%;object-fit:contain}
+.mh1{display:none!important}
+}
