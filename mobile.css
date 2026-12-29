@@ -165,3 +165,13 @@ footer.w{padding-block:14px 18px!important}footer summary{cursor:pointer;min-hei
 .hero .marathon.community-home .mb .row .btn:active{transform:scale(.94)}
 }
 @media(max-width:499px){.hero .marathon.community-home .mb .row{justify-content:space-around}}
+/* танец внутри полей страницы */
+@media(max-width:760px){
+.hero .marathon .dv{margin:14px 16px 14px 0;border-radius:14px;overflow:hidden}
+.hero .marathon .dv .dance{border-radius:14px}
+}
+@media(max-width:499px){.hero .marathon .dv{margin-bottom:0}.hero .marathon.community-home{grid-template-columns:minmax(0,1fr) 47%}}
+@media(min-width:500px) and (max-width:760px){.hero .marathon.community-home{grid-template-columns:minmax(0,1fr) 190px}}
+@media(min-width:500px) and (max-width:560px){.hero .marathon.community-home{grid-template-columns:minmax(0,1fr) 172px}}
+@media(max-width:760px){.hero .brand-hero{width:calc(100% - 32px);border-radius:14px}}
+@media(max-width:499px){.hero .marathon.community-home{grid-template-columns:minmax(0,1fr) 45%}.hero .marathon .community-eyebrow{font-size:12.5px;white-space:nowrap}.hero .marathon.community-home .mb .row{justify-content:space-between}}
