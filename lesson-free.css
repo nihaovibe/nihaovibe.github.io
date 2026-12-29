@@ -31,3 +31,10 @@ main button{border-radius:99px}.go,.gold{background:var(--red)!important;color:#
 .buy .bi{height:auto}
 .pv span{background:var(--red)!important;color:#fff8ea!important;border-radius:99px!important}
 .ch{border-radius:99px!important}
+
+/* Закрытые уроки: кнопка покупки помещается целиком, замочки на вкладках не теснят текст */
+.purchase{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;padding-inline:20px!important;box-sizing:border-box}
+.unlock-footer{flex-wrap:wrap!important}.unlock-footer>div{flex:1 1 200px}.unlock-footer .purchase{flex:0 0 auto;width:auto!important}
+nav button .lock{width:14px;height:14px;margin-left:3px;vertical-align:-2px}
+@media(max-width:680px){.paybuttons{flex-wrap:wrap;gap:8px 14px!important}.paybuttons .purchase,.unlock-footer .purchase{flex:1 0 100%;width:100%!important;min-height:50px}nav button:has(.lock){font-size:13.5px!important;padding-inline:0!important;white-space:nowrap}}
+@media(max-width:360px){nav button .lock{display:none}}
