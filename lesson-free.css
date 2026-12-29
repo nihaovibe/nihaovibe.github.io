@@ -1,7 +1,7 @@
 /* Бесплатные уроки taxi.html и hotel.html: вид как у главной и блок покупки после экзамена (.buy) */
 @font-face{font-family:Cormorant;src:url(cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Montserrat;src:url(montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--red:#9b2323;--deep:#9b2323;--gold:#f0dcb4;--cream:#f3e8d4;--ink:#2b1d18;--soft:#6e5242;--line:#d8c6a6}
+:root{--red:#9b2323;--deep:#9b2323;--gold:#f0dcb4;--cream:#f7efde;--ink:#2b1d18;--soft:#6e5242;--line:#d8c6a6}
 body{font-family:Montserrat,system-ui,"Noto Sans SC",sans-serif;font-weight:500;font-variant-numeric:lining-nums}
 header{background:var(--cream)!important;color:var(--ink);padding:14px 0 0!important}
 .t1{display:flex;justify-content:space-between;align-items:center}
