@@ -71,6 +71,8 @@ textarea,select{width:100%;font:16px/1.4 Montserrat,system-ui,sans-serif;padding
 .more a{grid-template-columns:34px 1fr 24px;align-items:center}.lock{color:#8a6b57}
 .mem{font-size:15px;text-align:left;width:100%;border-top:1px solid var(--line);padding-top:10px}.mem .zh{display:block;font-size:19px}
 #full{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}#full iframe{flex:1;border:0;width:100%}#full button{margin:8px;flex:none}
+.mar{background:#fffdf5;border:2px solid var(--red);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:112px 1fr}.mar img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}.mar>div{padding:14px;display:grid;gap:8px;align-content:center}.mar small{color:var(--red);font-weight:600;font-size:13px}.mar h2{font-size:24px}.mar p{font-size:15px;line-height:1.4}
+#mfull{position:fixed;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}#mfull iframe{flex:1;border:0;width:100%}#mfull header{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 4px 16px;border-bottom:1px solid var(--line);background:var(--card);font-weight:600}
 </style></head><body>
 <div id="app"><main id="m" tabindex="-1"><img class="hero" src="hero.jpg" alt="Алиса, Сёма и Фуфу за партой"><div class="stack"><h1>Китайский на каждый день</h1></div></main>
 <nav id="nav" aria-label="Разделы"><button id="n-today">Сегодня</button><button id="n-lessons">Уроки</button><button id="n-progress">Успехи</button></nav></div>
@@ -190,17 +192,31 @@ function wordCard(root,w,anim){
 let tab='today';
 function go(t){tab=t;$('#tip')?.remove();$('#nav').hidden=false;for(const b of $('#nav').children)b.id=='n-'+t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');({today,lessons,progress})[t]();m.scrollTop=0}
 function weekRow(){const t=new Date(),now=day(),mon=now-(t.getDay()+6)%7;return `<div class="week">${['пн','вт','ср','чт','пт','сб','вс'].map((n,i)=>`<div><i class="${S.days.includes(mon+i)?'on':''} ${mon+i==now?'now':''}"></i>${n}</div>`).join('')}</div>`}
+/* Новогодний марафон: уроки 1–10 января, с 11 января тест, карточка видна до конца января. Дни открываются в 9:00 по Москве */
+const MF=['Я люблю есть пельмени палочками','Когда болеешь, нужно отдыхать, чтобы быть здоровым','Сосед помогает мне присматривать за ребёнком','Чтобы подготовиться к экзамену, нужно повторить материал','На вечеринке есть торт и подарки','Рядом со станцией метро есть парк','На эту рубашку скидка, она недорогая','Поднялась температура – пойду в больницу на осмотр','Осенью кататься на велосипеде прохладно','Я сообщу тебе своё решение в СМС'],MKEY=new URLSearchParams(location.search).get('marafon')||'';
+const marDay=()=>MKEY?1:Math.floor((Date.now()-Date.UTC(2027,0,1,6))/864e5)+1;
+function marCard(){const n=marDay();if(n>31)return '';const img='<img src="../marafon/m/huan.jpg" alt="">';
+  if(n<1)return `<section class="mar">${img}<div><small>1–10 января, бесплатно</small><h2>Новогодний марафон</h2><p>Три иероглифа в день. Старт 1 января в 9:00 по Москве.</p></div></section>`;
+  if(n>10)return `<section class="mar">${img}<div><small>Новогодний марафон</small><h2>Тест</h2><p>20 вопросов. 80% верных ответов – скидка 50%.</p><button class="main" data-mar="test.html">Пройти тест</button><button data-mar="?den=1">Уроки марафона</button></div></section>`;
+  let k=0;try{k=JSON.parse(localStorage.getItem('nihao-m-den'+n)||'[]').length}catch(e){}
+  return `<section class="mar">${img}<div><small>Новогодний марафон</small><h2>День ${n}</h2><p>${k>2?'Три иероглифа пройдены!':'«'+MF[n-1]+'»'}</p><button class="main" data-mar="?den=${n}">${k>2?'Повторить':'Открыть урок'}</button></div></section>`}
+function marOpen(u){const f=document.createElement('div');f.id='mfull';f.setAttribute('role','dialog');f.setAttribute('aria-label','Новогодний марафон');f.innerHTML='<header><span>Новогодний марафон</span><button class="x" aria-label="Закрыть марафон">×</button></header><iframe title="Урок марафона" allow="autoplay"></iframe>';
+  const shut=()=>{if(!f.isConnected)return;f.remove();removeEventListener('popstate',shut);if(tab=='today'&&!$('#nav').hidden)redraw()};
+  f.querySelector('iframe').src='../marafon/'+u+(MKEY?'#'+MKEY:'');f.querySelector('.x').onclick=()=>{shut();if(history.state&&history.state.mar)history.back()};
+  history.pushState({mar:1},'');addEventListener('popstate',shut);document.body.append(f);f.querySelector('.x').focus()}
 function today(){
   const d=Math.min(due().length,15),f=Math.min(left(),fresh().length),done=S.days.includes(day());
   const go1=S.sess?'Продолжить занятие':d+f?'Начать занятие':fresh().length?'Взять ещё '+pl(Math.min(S.n,fresh().length),'слово','слова','слов'):'';
   m.innerHTML=`<img class="hero" src="hero.jpg" alt="Алиса, Сёма и Фуфу за партой"><div class="stack">
   <h1>${done&&!(d+f)?'На сегодня всё готово!':'Китайский на каждый день'}</h1>
+  ${marCard()}
   <div class="nums"><div><b>${f}</b><span>новые</span></div><div><b>${d}</b><span>повторить</span></div><div><b>${streak()}</b><span>дней подряд</span></div></div>
   ${go1?`<button class="main" id="start">${go1}</button>`:'<p>Все слова открытых уроков уже в работе. Загляните завтра на повторение.</p>'}
   ${!canInst()?'':'<button id="inst"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20.5h16"/></svg>Установить на телефон</button>'}
   ${weekRow()}
   <label class="soft" for="les">Новые слова из урока:</label><select id="les">${opened().map(k=>`<option value="${k}" ${S.les==k?'selected':''}>${LESSONS[k].n?LESSONS[k].n+'. ':''}${LESSONS[k].t}</option>`).join('')}</select></div>`;
   if($('#inst'))$('#inst').onclick=install;
+  m.querySelectorAll('[data-mar]').forEach(b=>b.onclick=()=>marOpen(b.dataset.mar));
   if(go1)$('#start').onclick=()=>{if(!S.sess)begin(!(d+f));step()};
   $('#les').onchange=e=>{S.les=e.target.value;save();const y=m.scrollTop;today();m.scrollTop=y};
 }
