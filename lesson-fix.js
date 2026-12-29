@@ -18,5 +18,11 @@ nav button[aria-current=true]{box-shadow:none}
 @media(max-width:680px){nav .wrap{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px!important;padding:4px 8px 0!important;overflow:visible!important}
 nav button{min-height:42px!important;padding:6px 2px!important;font-size:15px!important;border-radius:10px!important}nav button[aria-current=true]{background:var(--gold)!important;color:var(--ink)!important}nav{padding-bottom:6px}}
 </style>`;
+/* Открытый платный урок: та же бежевая шапка и стиль, что у бесплатных (lesson-free.css) */
+if(!free){try{const a=h.indexOf('<header>'),z=h.indexOf('</header>'),H=h.slice(a,z),t=(H.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)||[])[1],p=(H.match(/<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/)||[])[1];
+if(a>0&&z>a&&t&&p){const b=(p.match(/<b>([\s\S]*?)<\/b>/)||[])[1],sub=b&&/НПККЯ/.test(p)?b+' · НПККЯ, 3-е издание · HSK 2–3':p,i=H.indexOf('Наши мультики'),k=i<0?-1:Math.max(H.lastIndexOf('<p class="nets"',i),H.lastIndexOf('<div class="nets"',i),H.lastIndexOf('<span class="nets"',i)),tag=k<0?'':H.slice(k).match(/^<(\w+)/)[1],nets=k<0?'':H.slice(k,H.indexOf('</'+tag+'>',H.lastIndexOf('</a>')>k?H.lastIndexOf('</a>'):k)+tag.length+3);
+h=h.slice(0,a)+'<header><div class="wrap t1"><a class="lg" href="./"><img src="avatar.jpg" alt="" width="42" height="42">NihaoVibe</a><a class="al2" href="./#lessons">Все уроки</a></div><div class="wrap t2"><h1>'+t+'</h1><p>'+sub+'</p></div></header>'+h.slice(z+9);
+if(nets)h=h.replace('</main>',()=>nets+'</main>');
+h=h.replace('</main>',()=>'</main><link rel="stylesheet" href="lesson-free.css?v=2"><style>@media(max-width:480px){.opts button{font-size:16.5px!important;padding:8px 6px!important}}</style>')}}catch(e){}}
 return h.replace('</head>',()=>css+'</head>')}catch(e){return h}}
 if(typeof module!=='undefined')module.exports=nvFix;
