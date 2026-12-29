@@ -78,3 +78,20 @@ section.s{padding-top:24px}.lead{font-size:15.5px}
 .hero .hg .txt p{margin-top:4px}
 .donat img{height:110px;object-fit:cover;object-position:50% 25%}.donat .btn{min-height:46px}
 }
+/* складной телефон: широкий, почти квадратный экран */
+@media(min-width:500px) and (max-width:760px){
+.hero .brand-hero-link img{aspect-ratio:auto;height:170px;object-position:50% 25%}
+.mh1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center;padding:14px 16px}
+.mh1 .mt{font-size:28px;grid-column:1;margin:0 0 4px}.mh1 p:not(.mt){grid-column:1;font-size:15px}
+.hero .mh1 .btn{grid-column:2;grid-row:1;width:auto;margin:0;padding:0 20px;font-size:15px;min-height:46px}.mh1 .more-l{grid-column:2;grid-row:2;margin:0;min-height:44px}
+.hero .marathon.community-home{grid-template-columns:minmax(0,1fr) 130px 96px;column-gap:16px;padding:12px 16px}
+.marathon .mh,.marathon .mi{grid-column:1}.marathon .mh{grid-row:1}.marathon .mi{padding-top:2px;font-size:14.5px}
+.marathon .mb{grid-column:2;grid-row:1/3;padding:0;align-self:center}.marathon .mb .row{grid-template-columns:1fr;gap:6px}.hero .marathon .mb .row .btn,.hero .marathon .mb .row .btn:hover{font-size:14px}
+.marathon .dv{grid-column:3;grid-row:1/3}.marathon .dv .dance{aspect-ratio:3/4}
+.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:center;padding:14px 16px 0}
+.hero .hg .txt p{font-size:15px}.hero .hg .sheet::before,.hero .hg .sheet .al{height:104px}.hero .hg .sheet .pad{max-width:104px}.hero .hg .sheet .row{flex-wrap:nowrap}.hero .hg .sheet .row .btn{flex:1 1 0;min-height:44px;font-size:13px;padding:4px 6px}.hero .hg .sheet .msg{padding:2px 0;font-size:14px}
+section.s{padding-top:20px}
+.films{grid-template-columns:1fr 1fr;gap:0 20px}.film:nth-child(2){border:0}.film .pv{width:92px}.film .cap{grid-template-columns:1fr}.film .cap .btn.sm{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}.film.pl{grid-column:1/-1}
+.nets>span{width:auto;align-self:center}
+.donat img{height:120px}.donat .btn{width:auto}
+}
