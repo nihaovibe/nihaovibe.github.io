@@ -141,9 +141,9 @@ function go(n,jump){day=n;const x=DAYS[n];D=x.d;$('full').href='https://nihaovib
  $('dn').textContent='Новогодний марафон · День '+(n+1);$('h').textContent=x.t;$('fz').innerHTML=x.zh;$('fp').textContent=x.py;$('fr').textContent=x.t;
  $('cards').innerHTML=D.map(d=>`<button aria-expanded="false"><i>${d.p}</i><b lang="zh">${d.c}</b><span>${d.r}</span></button>`).join('');
  btns=[...$('cards').children];btns.forEach((b,i)=>b.onclick=()=>open(i,true));$('lesson').hidden=true;$('hint').hidden=false;
- {const nx=n+1<DAYS.length;$('nday').hidden=!nx||!isOpen(n+1);$('soon').textContent=nx&&!isOpen(n+1)?`День ${n+2} откроется ${n+2} января в 9:00 по Москве.`:'';}$('nday').textContent='День '+(n+2);paint();if(jump)window.scrollTo({top:0,behavior:calm?'auto':'smooth'})}
+ {const nx=n+1<DAYS.length;$('nday').hidden=!nx||!isOpen(n+1);$('soon').textContent=nx&&!isOpen(n+1)?`День ${n+2} откроется ${n+2} января в 9:00 по Москве.`:'';}if(n===DAYS.length-1){const o=vip||Date.now()>=Date.UTC(2027,0,11,6);$('nday').hidden=!o;$('soon').textContent=o?'':'11 января в 9:00 по Москве здесь откроется тест. 80% верных ответов – скидка 50%.';if(o)$('nday').textContent='Пройти тест'}if(n<DAYS.length-1)$('nday').textContent='День '+(n+2);paint();if(jump)window.scrollTo({top:0,behavior:calm?'auto':'smooth'})}
 $('days').innerHTML=DAYS.map((_,i)=>`<button aria-label="День ${i+1}">${i+1}</button>`).join('');
-[...$('days').children].forEach((b,i)=>b.onclick=()=>go(i,true));$('nday').onclick=()=>go(day+1,true);
+[...$('days').children].forEach((b,i)=>b.onclick=()=>go(i,true));$('nday').onclick=()=>day===DAYS.length-1?location.href='test.html'+location.hash:go(day+1,true);
 $('s1').onclick=()=>play(D[cur].a);$('show').onclick=show;$('write').onclick=write;
 $('next').onclick=()=>{done.add(cur);paint();const n=[1,2].map(k=>(cur+k)%3).find(k=>!done.has(k));
  if(n!==undefined)open(n,true);else{$('lesson').hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded',false));$('phrase').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}};
