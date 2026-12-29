@@ -133,3 +133,26 @@ section.s{padding-top:20px}
 /* подвал одной строкой */
 footer.w{padding-block:14px 18px!important}footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;list-style:none}footer summary::-webkit-details-marker{display:none}footer details p{margin:4px 0 0}
 @media(max-width:760px){footer a{display:inline;padding:0}}
+/* приложение в списке марафона */
+@media(max-width:760px){
+.hero .marathon .mb .row .btn.app{display:flex!important;align-items:center;justify-content:center;background:#9b2323;box-shadow:none;color:#fff8ea}.hero .marathon .mb .row .btn.app:hover{background:#7d1a1a;box-shadow:none;color:#fff8ea}.marathon .mb .row .btn.app img{display:none}
+}
+@media(max-width:499px){.marathon .mb .row{grid-template-columns:1fr 1fr}}
+@media(min-width:500px) and (max-width:760px){.marathon .mb .row{display:grid;grid-template-columns:repeat(4,auto);gap:6px}.hero .marathon .mb .row .btn,.hero .marathon .mb .row .btn:hover{padding:4px 6px;font-size:13px}.hero .marathon.community-home{grid-template-columns:minmax(0,1fr) 176px}}
+/* фирменные цвета */
+@media(max-width:760px){
+.hero .marathon.community-home .mb .row .btn,.hero .marathon.community-home .mb .row .btn:hover{box-shadow:none;color:#fff;font-weight:600}
+.hero .marathon.community-home .mb .row .btn.vk,.hero .marathon.community-home .mb .row .btn.vk:hover{background:#0077ff}
+.hero .marathon.community-home .mb .row .btn.max,.hero .marathon.community-home .mb .row .btn.max:hover{background:#6644bb}
+.hero .marathon.community-home .mb .row .btn.tg,.hero .marathon.community-home .mb .row .btn.tg:hover{background:#1c84c0}
+.hero .marathon.community-home .mb .row .btn.app,.hero .marathon.community-home .mb .row .btn.app:hover{background:#ffc928;color:#2a1a17}
+}
+@media(min-width:500px) and (max-width:760px){.hero .marathon.community-home .mb .row{display:flex;gap:6px}.hero .marathon.community-home .mb .row .btn,.hero .marathon.community-home .mb .row .btn:hover{flex:1 1 auto;padding:4px 7px;font-size:13px;min-width:0}}
+@media(min-width:500px) and (max-width:540px){.hero .marathon.community-home .mb .row{gap:4px}.hero .marathon.community-home .mb .row .btn,.hero .marathon.community-home .mb .row .btn:hover{padding:4px 5px;font-size:12.5px}}
+/* приложение: только значок */
+@media(max-width:760px){
+.hero .marathon.community-home .mb .row{display:grid;grid-template-columns:1.15fr .8fr 1.05fr 46px;gap:8px;align-items:center}
+.hero .marathon.community-home .mb .row .btn.app,.hero .marathon.community-home .mb .row .btn.app:hover{width:46px;height:46px;min-height:0;padding:0;font-size:0;gap:0;background:none;border-radius:12px}
+.hero .marathon.community-home .mb .row .btn.app img{display:block;width:46px;height:46px;border-radius:12px}
+}
+@media(max-width:350px){.hero .marathon.community-home .mb .row{gap:5px}.hero .marathon.community-home .mb .row .btn{font-size:12.5px;padding:4px 2px}}
