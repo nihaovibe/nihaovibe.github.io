@@ -366,7 +366,7 @@ function progress(){
   const r=$('#reset');r.onclick=()=>{if(!r.dataset.y){r.dataset.y=1;r.textContent='Точно стереть все успехи?';r.classList.add('main');return}S={w:{},days:[],n:S.n,les:S.les,sess:null,newDay:0,newCount:0};save();progress()};
 }
 for(const t of['today','lessons','progress'])$('#n-'+t).onclick=()=>go(t);
-go('today');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});// Яндекс Метрика: посещения и установки. Установка = первый запуск с иконки
+go('today');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});// Яндекс Метрика: посещения и установки. Установка = первый запуск с иконки
 if(location.hostname=='nihaovibe.ru'&&navigator.onLine){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
   const Y=115679420;ym(Y,'init',{clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});if(alone&&!ls('nv-installed')){const os=ios?'iphone':/Android/.test(navigator.userAgent)?'android':'pc';ym(Y,'hit','/app/ustanovka/'+os,{title:'Приложение установлено: '+os});ym(Y,'reachGoal','app_install');ls('nv-installed','1')}}
 if(/[?&](install|steps)\b/.test(location.search)&&!alone){if(meta);else if(inApp)outside();else if(ios&&/steps/.test(location.search))install();else if(/[?&]install\b/.test(location.search))offer();try{history.replaceState(null,'',location.pathname)}catch(e){}}
