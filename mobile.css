@@ -130,3 +130,6 @@ section.s{padding-top:20px}
 .hero .brand-hero-link img{aspect-ratio:auto!important;height:auto!important;width:100%;object-fit:contain}
 .mh1{display:none!important}
 }
+/* подвал одной строкой */
+footer.w{padding-block:14px 18px!important}footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;list-style:none}footer summary::-webkit-details-marker{display:none}footer details p{margin:4px 0 0}
+@media(max-width:760px){footer a{display:inline;padding:0}}
