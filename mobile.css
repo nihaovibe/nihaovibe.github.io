@@ -42,3 +42,39 @@ section.s{padding-top:40px}.lead{font-size:17px}#lessons .lead:nth-of-type(2){di
 footer{font-size:14px}footer a{display:inline-block;padding-block:4px}
 }
 @media(max-width:340px){.mh1 .mt{font-size:33px}.hero .marathon .mb .row .btn{font-size:13.5px}}
+/* компактнее */
+@media(max-width:760px){
+body{font-size:16px;line-height:1.45}
+h2,.hero .hg h1,.donat h2{font-size:26px!important}
+.w{padding-inline:16px}
+.getapp .w{padding-block:6px}.getapp img{width:34px;height:34px}.getapp .gb{min-height:40px;font-size:14px;padding:0 14px}
+.hero .brand-hero-link img{aspect-ratio:1000/400;object-position:50% 20%}
+.mh1{padding:14px 16px 20px}.mh1 .mt{font-size:30px;margin-bottom:6px}.mh1 p{font-size:15.5px;line-height:1.4}.hero .mh1 .btn{min-height:48px;margin-top:12px;font-size:16px}.mh1 .more-l{min-height:44px;margin:0 0 -8px;font-size:15px}
+.hero .marathon.community-home{display:grid;grid-template-columns:minmax(0,1fr) 128px;column-gap:14px;padding:18px 16px}
+.marathon .mh,.marathon .mb{grid-column:1/-1}.marathon .mi{grid-column:1;grid-row:2;align-self:center}.marathon .dv{grid-column:2;grid-row:2;margin:0;align-self:center}
+.hero .marathon.community-home h2{font-size:28px!important}.hero .marathon .community-eyebrow{font-size:14px;margin:0}
+.marathon .dv .dance{border-radius:10px}.marathon .mi{padding:6px 0 0;font-size:15px;line-height:1.3}.marathon .mi li,.marathon .mi .gift{padding:6px 0}.marathon .mi b{font-size:15px}
+.marathon .mb{padding-top:10px}.marathon .mb p{font-size:15px;margin-bottom:6px}.hero .marathon .mb .row .btn,.hero .marathon .mb .row .btn:hover{min-height:44px;font-size:14.5px}
+.hero .hg{padding:20px 16px 4px}.hero .hg .txt p{font-size:15.5px}
+section.s{padding-top:24px}.lead{font-size:15.5px}
+.films{grid-template-columns:minmax(0,1fr);gap:0;margin-top:10px}
+.film{flex-direction:row;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #dccbab}.film:first-child{border:0}
+.film .pv{flex:none;width:104px;aspect-ratio:4/3;border-radius:10px}.pv .play{width:30px;height:30px;left:6px;bottom:6px}.pv .play svg{width:14px;height:14px}
+.film .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:0}
+.film .cap b{font-size:17px}.film .cap i{grid-column:1;font-size:14.5px;margin:0}
+.film .cap .btn.sm{grid-column:2;grid-row:1/3;width:auto;margin:0;font-size:13.5px;padding:6px 12px}
+.film.pl{flex-direction:column;align-items:stretch}.film.pl .cap{width:100%}
+.nets{gap:0 16px;margin-top:8px}.nets a{font-size:15px}
+.cols h3{font-size:16.5px}.ls a{padding:8px 0}.ls b{font-size:17px}.ls i{font-size:14.5px}.allb{font-size:15px;min-height:44px}
+.donat{margin-top:24px}
+}
+@media(max-width:350px){.mh1 .mt{font-size:27px}.film .pv{width:84px}.film .cap{column-gap:6px}.film .cap .btn.sm{padding:6px 9px;font-size:12.5px}.hero .marathon.community-home{grid-template-columns:minmax(0,1fr) 104px}}
+@media(max-width:760px){
+.hero .marathon.community-home{padding:14px 16px;grid-template-columns:minmax(0,1fr) 104px}
+.hero .marathon.community-home h2{font-size:25px!important}
+.marathon .mi li,.marathon .mi .gift{border:0;padding:2px 0}
+.marathon .dv button{font-size:0!important;gap:0!important;padding:0!important;width:32px!important;min-width:0!important;height:32px!important;min-height:0!important;justify-content:center;right:4px!important;bottom:4px!important;left:auto!important}
+.marathon .mb p{display:none}
+.hero .hg .txt p{margin-top:4px}
+.donat img{height:110px;object-fit:cover;object-position:50% 25%}.donat .btn{min-height:46px}
+}

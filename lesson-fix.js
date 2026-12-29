@@ -5,7 +5,7 @@ const had=/"(сущ\.\/)?ГОК"/.test(h);
 h=h.replace(/"сущ\.\/ГОК"/g,'"сущ. или гл. + объект"').replace(/"ГОК"/g,'"гл. + объект"');
 if(had)h=h.replace(/(<section id="v-words"[^>]*>[\s\S]*?<p class="lead">[\s\S]*?<\/p>)/,(m)=>m+'<p class="lead"><b>гл. + объект</b> – слово из двух частей: действие и предмет. Например, 上车: 上 «подняться» и 车 «машина». Такое слово можно раздвинуть: 上了车 «сел в машину».</p>');
 h=h.replace('top:y-70','top:y-document.querySelector("nav").offsetHeight-8').replace('if(y<60||','if(y<document.querySelector("nav").offsetHeight||');
-h=h.replace(/<header>(?=<div class="wrap hd">)/,()=>'<header><div class="wrap nvtop"><a class="nvhome" href="./">← Все уроки</a>'+(free?'<span>Купить уроки: <a href="https://boosty.to/nihaovibe" target="_blank" rel="noopener">Boosty</a> <a href="'+MAX+'" target="_blank" rel="noopener">MAX</a> <a href="'+IG+'" target="_blank" rel="noopener">Instagram</a></span>':'')+'</div>');
+h=h.replace(/<header>(?=<div class="wrap hd">)/,()=>'<header><div class="wrap nvtop"><a class="nvhome" href="./">← Все уроки</a>'+(free?'<span>Купить уроки: <a href="'+MAX+'" target="_blank" rel="noopener">MAX</a> <a href="'+IG+'" target="_blank" rel="noopener">Instagram</a></span>':'')+'</div>');
 if(free)h=h.replace(/<span class="row"><a class="ch" href="https:\/\/boosty\.to\/nihaovibe"[^>]*>[^<]*<\/a><\/span>/,'');
 const css=`<style>
 @font-face{font-family:Unbounded;src:url(unbounded-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+2116}
@@ -24,5 +24,6 @@ if(a>0&&z>a&&t&&p){const b=(p.match(/<b>([\s\S]*?)<\/b>/)||[])[1],sub=b&&/НПК
 h=h.slice(0,a)+'<header><div class="wrap t1"><a class="lg" href="./"><img src="avatar.jpg" alt="" width="42" height="42">NihaoVibe</a><a class="al2" href="./#lessons">Все уроки</a></div><div class="wrap t2"><h1>'+t+'</h1><p>'+sub+'</p></div></header>'+h.slice(z+9);
 if(nets)h=h.replace('</main>',()=>nets+'</main>');
 h=h.replace('</main>',()=>'</main><link rel="stylesheet" href="lesson-free.css?v=2"><style>@media(max-width:480px){.opts button{font-size:16.5px!important;padding:8px 6px!important}}</style>')}}catch(e){}}
+h=h.replace(/https:\/\/boosty\.to\/nihaovibe[^"'\s<\\]*/g,()=>MAX).replace(/смотреть на Boosty/g,'написать нам в MAX').replace(/Boosty/g,'MAX');
 return h.replace('</head>',()=>css+'</head>')}catch(e){return h}}
 if(typeof module!=='undefined')module.exports=nvFix;
