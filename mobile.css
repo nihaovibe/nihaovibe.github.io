@@ -1,0 +1,44 @@
+/* Главная на телефоне. Компьютерную версию не меняет */
+.mh1,.allb{display:none}
+.brand-hero picture{display:block}
+@media(max-width:760px){
+body{background:#f7efde;color:#2b1d18;font:500 17px/1.5 Montserrat,system-ui,sans-serif;--red:#9b2323;--deep:#9b2323;--soft:#69503f;--line:#dccbab}
+.hero{background:#f7efde;border:0}
+h2,.hero .hg h1,.hero .marathon.community-home h2,.donat h2{font:700 32px/1.08 Cormorant,Georgia,serif!important;letter-spacing:0;color:#2b1d18}
+.w{padding-inline:20px}
+/* шапка */
+.getapp .w{padding-block:8px;gap:10px}.getapp img{width:40px;height:40px;border-radius:10px}.getapp small{display:none}.getapp b{font-size:16px;line-height:1.2}.getapp b::before{content:"NihaoVibe";display:block;font:700 21px/1.1 Cormorant,Georgia,serif;color:#9b2323}.getapp b{font-weight:500;font-size:14px}
+.getapp .gb{min-height:44px;padding:0 16px;font-size:15px;background:none;box-shadow:inset 0 0 0 1.5px #9b2323;color:#9b2323}
+/* первый экран */
+.hero .brand-hero{width:100%;margin:0;border-radius:0;background:none}.hero .brand-hero-link img{aspect-ratio:1000/471;object-fit:cover}
+.mh1{display:block;padding:22px 20px 34px}
+.mh1 p{font-size:17px;line-height:1.5;margin:0}.mh1 .mt{font:700 39px/1.02 Cormorant,Georgia,serif;margin-bottom:12px;text-wrap:balance}
+.hero .mh1 .btn{width:100%;min-height:56px;margin-top:20px;font-size:18px}
+.mh1 .more-l{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:4px;font-weight:600;color:#9b2323}
+/* марафон */
+.hero .marathon.community-home{display:block;width:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:#fffaf0;color:#2b1d18;padding:32px 20px 34px}
+.marathon .mh{padding:0;text-align:left}.hero .marathon .community-eyebrow{color:#9b2323;font-size:15px;text-transform:none;letter-spacing:0;margin-bottom:4px}
+.hero .marathon.community-home h2{font-size:37px!important;white-space:normal}
+.marathon .dv{margin:18px 0 0}.marathon .dv .dance{display:block;width:100%;height:auto;aspect-ratio:1/1;object-position:50% 30%;border-radius:14px}
+.marathon .mi{padding:18px 0 0;font-size:17px;line-height:1.4}.marathon .mi li{padding:10px 0;border-top:1px solid #dccbab}.marathon .mi li:first-child{border:0}.marathon .mi b{display:inline;font-size:17px}
+.marathon .mi .gift{display:block;background:none;border-radius:0;padding:10px 0;margin:0;color:#9b2323}
+.marathon .mb{padding:12px 0 0;text-align:left}.marathon .mb p{font-size:16px;font-weight:500;margin-bottom:10px}
+.marathon .mb .row{grid-template-columns:repeat(3,1fr);gap:8px}
+.hero .marathon .mb .row .btn,.hero .marathon .mb .row .btn:hover{background:none;box-shadow:inset 0 0 0 1.5px #8a6a55;color:#2b1d18;font-size:15px;min-height:48px;padding:6px 4px}.hero .marathon .mb .row .btn.app{display:none}
+/* пропись */
+.hero .hg{width:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:none;padding:36px 20px 8px}
+.hero .hg .txt p{font-size:17px}.hero .hg .sheet .msg{font-size:15px}.hero .hg .sheet .row .btn{min-height:48px;font-size:15px}
+/* мультики */
+section.s{padding-top:40px}.lead{font-size:17px}#lessons .lead:nth-of-type(2){display:none}
+.films{gap:26px 14px}.film .cap b{font-size:19px}.film .cap i{font-size:15px;line-height:1.3}.film .cap .btn.sm{width:100%;min-height:44px;border-radius:99px;font-size:14.5px;font-weight:600;padding:6px 8px;background:#9b2323;color:#fff8ea}
+.film .cap .btn.sm.red{background:none;color:#2b1d18;box-shadow:inset 0 0 0 1.5px #8a6a55}
+.pv .play{width:46px;height:46px;left:10px;bottom:10px;background:#fff8ea}
+.nets{gap:0 18px}.nets>span{width:100%}.nets a{min-height:44px;font-size:16px}
+/* уроки */
+.cols h3{font-size:18px;color:#2b1d18}.ls .n{font-size:14px}.ls b{font-size:19px}.ls i{font-size:15px}.ls a{padding:12px 0}
+.ls.cut>li:nth-child(n+4){display:none}
+.allb{display:flex;width:100%;margin-top:8px;border-radius:99px;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 1.5px #8a6a55}
+.donat{background:none;border:0;margin-top:44px}.donat .btn{width:100%}
+footer{font-size:14px}footer a{display:inline-block;padding-block:4px}
+}
+@media(max-width:340px){.mh1 .mt{font-size:33px}.hero .marathon .mb .row .btn{font-size:13.5px}}

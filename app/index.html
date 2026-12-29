@@ -153,12 +153,15 @@ const point=()=>{$('#tip')?.remove();const u=navigator.userAgent,top=meta||/CriO
   t.innerHTML=`<button id="tx" aria-label="Закрыть">×</button>${meta?'<p>Нажмите <b class="k">…</b> вверху</p><p>и выберите <b>«Открыть во внешнем браузере»</b></p>':`<p>${top||!nw?`Нажмите <b class="k">${SH}</b>`:`Нажмите <b class="k">…</b> и <b class="k">${SH}</b>`}</p><p>и выберите <b>«На экран „Домой“»</b></p><p class="nt">Не видно? Раскройте список до конца</p>`}<i class="arr" aria-hidden="true"><svg width="54" height="64" viewBox="0 0 54 64"><path d="M27 4v44M8 32l19 24 19-24" fill="none" stroke="#e0313a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>`;
   document.body.append(t);$('#tx').onclick=()=>t.remove()};
 const install=()=>{if(meta){try{history.replaceState(null,'','?steps')}catch(e){}return point()}if(inApp)return jump();if(ask){const x=ask;ask=null;x.prompt();return}if(ios)return point();android()};
+// Пришли по кнопке «Скачать»: сразу одно окно с одной кнопкой, без поиска по странице
+const offer=()=>{dlg.innerHTML='<div class="card"><img src="icon2-192.png" width="96" height="96" alt="" style="border-radius:22px"><h2>Приложение NihaoVibe</h2><p>Слова и пропись каждый день. Бесплатно, работает без интернета.</p><button class="main" id="oi" style="width:100%;font-size:18px;min-height:56px">Установить</button></div><button id="dx" style="width:100%;margin-top:12px">Не сейчас</button>';dlg.showModal();$('#oi').onclick=()=>{dlg.close();install()};$('#dx').onclick=()=>dlg.close()};
 // Android: никаких окон с инструкциями. Кнопка видна, только когда она сразу ставит приложение:
 // в Chrome – когда он готов к установке; из Instagram и других браузеров – открывает Chrome
 const droid=/Android/.test(navigator.userAgent),away=droid&&/; wv\)|Instagram|FB_IAB|FBAV|TikTok|musical_ly|VKAndroidApp|SamsungBrowser|YaBrowser|OPR\/|Firefox|MiuiBrowser|HuaweiBrowser/i.test(navigator.userAgent);
-const canInst=()=>!alone&&(!droid||!!ask||away);
+const canInst=()=>!alone;
 const android=()=>{if(away){location.href='intent://nihaovibe.ru/app/#Intent;scheme=https;package=com.android.chrome;end';return}
-  if(droid)return;
+  // Chrome не предложил установку сам: приложение уже стоит или окно раньше закрыли. Короткая подсказка вместо пустоты
+  if(droid){$('#tip')?.remove();const t=document.createElement('div');t.id='tip';t.className='up';t.setAttribute('role','status');t.innerHTML='<button id="tx" aria-label="Закрыть">×</button><p>Нажмите <b class="k">⋮</b> вверху справа</p><p>и выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b></p><p class="nt">Если там «Открыть приложение», оно уже установлено</p>';document.body.append(t);$('#tx').onclick=()=>t.remove();return}
   dlg.innerHTML=`<div class="card" style="text-align:left;justify-items:start"><h2>Как установить</h2><p>Откройте эту страницу в Chrome на телефоне и нажмите «Установить на телефон».</p></div><button id="dx" style="width:100%;margin-top:12px">Понятно</button>`;dlg.showModal();$('#dx').onclick=()=>dlg.close()};
 const chars=fetch('chars.json').then(r=>r.json()).catch(()=>({}));
 const han=h=>[...h].filter(c=>/\p{Script=Han}/u.test(c)),CD={};
@@ -320,6 +323,6 @@ for(const t of['today','lessons','progress'])$('#n-'+t).onclick=()=>go(t);
 go('today');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});// Яндекс Метрика: посещения и установки. Установка = первый запуск с иконки
 if(location.hostname=='nihaovibe.ru'&&navigator.onLine){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
   const Y=115679420;ym(Y,'init',{clickmap:false,trackLinks:true,accurateTrackBounce:true,webvisor:false});if(alone&&!ls('nv-installed')){const os=ios?'iphone':/Android/.test(navigator.userAgent)?'android':'pc';ym(Y,'hit','/app/ustanovka/'+os,{title:'Приложение установлено: '+os});ym(Y,'reachGoal','app_install');ls('nv-installed','1')}}
-if(/[?&](install|steps)\b/.test(location.search)&&!alone){if(meta);else if(inApp)outside();else if(ios&&/steps/.test(location.search))install();try{history.replaceState(null,'',location.pathname)}catch(e){}}
+if(/[?&](install|steps)\b/.test(location.search)&&!alone){if(meta);else if(inApp)outside();else if(ios&&/steps/.test(location.search))install();else if(/[?&]install\b/.test(location.search))offer();try{history.replaceState(null,'',location.pathname)}catch(e){}}
 navigator.storage?.persist?.().catch(()=>{});for(const f of['alisa','syoma','fufu','fufu-strict','taxi','hotel'])new Image().src=f+'.jpg';
 }</script></body></html>
