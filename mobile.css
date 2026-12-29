@@ -29,7 +29,7 @@ h2,.hero .hg h1,.hero .marathon.community-home h2,.donat h2{font:700 32px/1.08 C
 .hero .hg{width:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:none;padding:36px 20px 8px}
 .hero .hg .txt p{font-size:17px}.hero .hg .sheet .msg{font-size:15px}.hero .hg .sheet .row .btn{min-height:48px;font-size:15px}
 /* мультики */
-section.s{padding-top:40px}.lead{font-size:17px}#lessons .lead:nth-of-type(2){display:none}
+section.s{padding-top:40px}.lead{font-size:17px}#lessons .lead+.lead{margin-top:8px}
 .films{gap:26px 14px}.film .cap b{font-size:19px}.film .cap i{font-size:15px;line-height:1.3}.film .cap .btn.sm{width:100%;min-height:44px;border-radius:99px;font-size:14.5px;font-weight:600;padding:6px 8px;background:#9b2323;color:#fff8ea}
 .film .cap .btn.sm.red{background:none;color:#2b1d18;box-shadow:inset 0 0 0 1.5px #8a6a55}
 .pv .play{width:46px;height:46px;left:10px;bottom:10px;background:#fff8ea}
