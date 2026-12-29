@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодний марафон NihaoVibe</title>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../avatar.jpg">
+<style>
+@font-face{font-family:Montserrat;src:url(montserrat.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Cormorant;src:url(cormorant.woff2);font-weight:300 700;font-display:swap}
+:root{--bg:#f3e8d4;--panel:#fdf8ec;--card:#fdf8ec;--ink:#1d1413;--dim:#795f4c;--red:#9b2323;--rose:#9b2323;--line:#d8c6a6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}
+h1,h2,p{margin:0}[lang=zh]{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:14px;min-height:48px;padding:10px 18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #0d7a6b;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main id="shut" class="shut" hidden><p class="top"><span>NihaoVibe</span></p><h1>Новогодний марафон</h1>
+<p>Первый урок откроется <b>1 января в 11:00</b> по Москве. Три иероглифа в день, бесплатно.</p>
+<p>Подпишитесь, чтобы не пропустить старт:</p>
+<p class="ch"><a href="https://vk.ru/im/channels/-244422556">ВКонтакте</a><a href="https://max.ru/channel_nihaovibe">MAX</a><a href="https://t.me/nihaovibe_ru">Telegram</a></p>
+<p><a href="https://nihaovibe.ru/">На сайт NihaoVibe</a></p></main>
+<main id="app" hidden>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--rose);font-weight:600;font-size:15px}
+.top b{color:var(--ink);background:var(--panel);border-radius:99px;padding:5px 14px;white-space:nowrap}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.14;font-weight:800;margin:14px 0 20px;text-wrap:balance}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cards button{background:var(--card);color:#2a1512;border-radius:22px;padding:16px 6px 18px;display:grid;justify-items:center;gap:2px;position:relative;align-content:start}
+.cards i{font-style:normal;font-weight:500;color:var(--red);font-size:20px}
+.cards b{font-size:clamp(58px,17vw,96px);line-height:1.2;color:var(--red);font-weight:700}
+.cards span{font-size:clamp(13px,3.6vw,17px);line-height:1.25}
+.cards button[aria-expanded=true]{box-shadow:0 0 0 4px var(--rose)}
+.cards .ok::after{content:"✓";position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:15px;line-height:26px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}.days button{padding:6px 0;background:var(--panel);font-size:18px}.days button[aria-current]{background:var(--card);color:var(--red)}.days .ok::after{content:" ✓";color:var(--rose);font-size:14px}.days .ok[aria-current]::after{color:var(--red)}
+.hint{text-align:center;color:var(--dim);margin:16px 0 0}
+</style>
+<nav class="days" id="days" aria-label="Дни"></nav>
+<div class="top"><span id="dn"></span><b id="prog" aria-live="polite">0/3</b></div>
+<h1 id="h"></h1>
+<div class="cards" id="cards"></div>
+<p class="hint" id="hint">Нажмите на иероглиф, чтобы начать.</p>
+<style>
+#lesson{background:var(--panel);border-radius:26px;padding:20px 18px 22px;margin-top:18px;display:grid;gap:18px;scroll-margin-top:12px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.hd h2{font-size:30px;line-height:1.1}.hd h2 b{color:var(--rose)}
+.snd{background:#f3e8d4;display:inline-flex;align-items:center;gap:8px}.snd svg{width:20px;height:20px;fill:currentColor;flex:none}
+.word{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.word small{color:var(--dim);font-size:15px;flex-basis:100%}
+.parts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:17px}.parts b{font-size:30px;line-height:1;background:var(--card);color:var(--red);border-radius:12px;padding:8px 12px;display:inline-block}
+#pad{position:relative;width:min(100%,340px);aspect-ratio:1;margin:auto;background:#fff;border:4px solid #9b2323;border-radius:14px;overflow:hidden;-webkit-user-select:none;user-select:none}
+#pad.on{touch-action:none;cursor:crosshair}#pad .g{position:absolute;inset:0;width:100%;height:100%;stroke:#e9a5a2;stroke-width:.6;stroke-dasharray:3 2.4;fill:none}#hw{position:absolute;inset:0}#hw svg{display:block}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.row button{flex:1 1 150px;background:#f3e8d4}.row .main{background:#9b2323;color:#fff}
+#say{text-align:center;color:var(--dim);min-height:26px}#say b{color:var(--ink)}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:18px;max-width:520px;margin:auto}figure img.wide{max-width:none}figcaption{margin-top:12px}figcaption b{color:var(--rose)}
+#next{background:var(--card);color:var(--red);width:100%;font-size:19px;min-height:58px}
+</style>
+<section id="lesson" hidden aria-live="off">
+<div class="hd"><h2 id="ttl" tabindex="-1"></h2><button class="snd" id="s1"></button></div>
+<div class="parts" id="parts"></div>
+<div id="pad"><svg class="g" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0V100M0 50H100M0 0L100 100M100 0L0 100"/></svg><div id="hw"></div></div>
+<p id="say" aria-live="polite"></p>
+<div class="row"><button id="show">Показать</button><button id="write" class="main">Писать самому</button></div>
+<figure><img id="pic" alt=""><figcaption id="story"></figcaption></figure>
+<div class="word" id="word"></div>
+<button id="next">Запомнил – дальше</button>
+</section>
+<style>
+.phrase{border-top:1px solid var(--line);margin-top:28px;padding-top:24px;text-align:center;display:grid;gap:10px;justify-items:center}
+.phrase h2{font-size:20px}.phrase .zh{font-size:clamp(26px,7.4vw,44px);line-height:1.35;font-weight:700;text-wrap:balance}.phrase .zh b{color:var(--rose)}
+.nday{background:#9b2323;color:#fff;width:100%;max-width:420px}.phrase .py{color:var(--dim)}.done{background:var(--card);color:#2a1512;border-radius:18px;padding:14px 20px;font-weight:700}
+.phrase a{color:var(--rose);font-weight:700;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+footer{color:#795f4c;font-size:13px;text-align:center;margin-top:30px}
+</style>
+<section class="phrase" id="phrase"><h2>Фраза дня</h2>
+<p class="done" id="done" hidden>3/3. Три иероглифа ваши! Прочитайте фразу вслух.</p>
+<p class="zh" lang="zh" id="fz"></p>
+<p class="py" id="fp"></p>
+<p id="fr"></p>
+<button class="snd" id="sp" hidden></button>
+<button class="nday" id="nday"></button><p class="soon" id="soon"></p>
+<a id="full" href="https://nihaovibe.ru/u02.html" target="_blank" rel="noopener">Пройти полный урок NihaoVibe</a></section>
+<footer>Истории придуманы для запоминания, это не происхождение знаков. Черты: Make Me a Hanzi. Озвучка: audio-cmn, CC BY-SA.</footer>
+</main>
+<style>
+h1,.hd h2,.phrase h2{font-family:Cormorant,Georgia,serif;font-weight:700}h1{font-size:clamp(32px,8vw,44px);line-height:1.05}.hd h2{font-size:34px}.phrase h2{font-size:30px}
+.shut{text-align:center;display:grid;gap:16px;justify-items:center;padding-top:14vh}.shut a{color:var(--red);font-weight:700}.ch{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.ch a{background:var(--red);color:#fff;text-decoration:none;border-radius:14px;padding:12px 20px}
+.days button:disabled{opacity:.45;cursor:default}.soon{color:var(--dim)}
+.pin{font:600 .8em Montserrat,sans-serif}
+#lesson,.cards button,.days button,.done{border:1px solid var(--line)}
+.days button[aria-current]{background:var(--red);color:#fff}.days .ok[aria-current]::after{color:#fff}
+.top b{border:1px solid var(--line)}.parts b{background:#f3e8d4}.snd,.row button{border:1px solid var(--line)}
+.row .main{background:var(--red);border-color:var(--red);color:#fff}#next{background:#ffd400;color:#1d1413}
+.phrase .snd{background:var(--panel)}
+</style>
+<script src="hanzi-writer.min.js"></script><script src="strokes.js"></script>
+<script>
+{
+const DAYS=[{"t": "Я люблю есть пельмени палочками.", "zh": "我<b>喜欢</b>用<b>筷子</b>吃<b>饺子</b>。", "py": "Wǒ xǐhuan yòng kuàizi chī jiǎozi.", "d": [{"c": "欢", "p": "huān", "r": "радость", "a": "huan1", "parts": "<b lang=\"zh\">又</b> снова + <b lang=\"zh\">欠</b> открытый рот", "img": "huan", "alt": "Сёма подаёт Алисе миску лапши, рядом знак 又, у её рта знак 欠", "st": "Сёма снова <b lang=\"zh\">又</b> несёт вкусную лапшу! Алиса открывает рот <b lang=\"zh\">欠</b> и радостно тянет ровно: <b>huān…</b> Голос не качается: 1-й тон.", "w": "喜欢", "wp": "xǐhuan", "wr": "нравиться, любить", "wa": "xihuan", "n": "В этом слове второй слог лёгкий, без тона: xǐhuan."}, {"c": "筷", "p": "kuài", "r": "палочки для еды", "a": "kuai4", "parts": "<b lang=\"zh\">⺮</b> бамбук + <span><b lang=\"zh\">快</b> kuài быстрый</span>", "img": "kuai", "alt": "Алиса берёт палочками пельмень, рядом бамбук ⺮ и табличка 快, Фуфу смотрит", "st": "Палочки сделали из бамбука <b lang=\"zh\">⺮</b>, и они очень быстрые <b lang=\"zh\">快</b> (kuài). Цап вниз, к пельменю: <b>kuài!</b> Голос тоже падает: 4-й тон.", "w": "筷子", "wp": "kuàizi", "wr": "палочки для еды", "wa": "kuaizi", "n": "В этом слове второй слог лёгкий, без тона: kuàizi."}, {"c": "饺", "p": "jiǎo", "r": "пельмень", "a": "jiao3", "parts": "<b lang=\"zh\">饣</b> еда + <span><b lang=\"zh\">交</b> jiāo скрестить</span>", "img": "jiao", "alt": "Сёма ставит тарелку пельменей со знаком 饣, рядом скрещённые палочки 交", "st": "На тарелке еда <b lang=\"zh\">饣</b>, рядом скрещены палочки <b lang=\"zh\">交</b> (jiāo). Сёма опускает тарелку на стол, а пар поднимается вверх: <b>jiǎo.</b> Голос вниз и вверх: 3-й тон.", "w": "饺子", "wp": "jiǎozi", "wr": "пельмени", "wa": "jiaozi", "n": "В этом слове второй слог лёгкий, без тона: jiǎozi."}]},
+{t:"Когда болеешь, нужно отдыхать, чтобы быть здоровым.",zh:"<b>生病</b>了要<b>休息</b>，身体才<b>健康</b>。",py:"Shēngbìng le yào xiūxi, shēntǐ cái jiànkāng.",d:[
+{c:'病',p:'bìng',r:'болезнь',a:'bing',parts:'<b lang="zh">疒</b> навес с кроватью + <span><b lang="zh">丙</b> bǐng</span>',img:'bing',alt:'Сёма лежит под красным навесом 疒 на белой подушке со знаком 丙, рядом Фуфу',
+ st:'Сёма заболел и лёг под красный навес <b lang="zh">疒</b>. На подушке написано <b lang="zh">丙</b> (bǐng). Голова опускается вниз, и он говорит: <b>bìng!</b> Голос падает, как голова: 4-й тон.',w:'生病',wp:'shēngbìng',wr:'заболеть',wa:'shengbing'},
+{c:'息',p:'xī',r:'дыхание, покой',a:'xi',parts:'<b lang="zh">自</b> нос + <b lang="zh">心</b> сердце',img:'xi',alt:'Сёма спокойно дышит: у носа знак 自, на груди сердце 心, воздух идёт ровной синей стрелкой',
+ st:'Воздух идёт через нос <b lang="zh">自</b>, и сердце <b lang="zh">心</b> успокаивается. Синяя струя тянется ровно: <b>xī…</b> Голос такой же ровный: 1-й тон.',w:'休息',wp:'xiūxi',wr:'отдыхать',wa:'xiuxi',n:'В этом слове второй слог лёгкий, без тона: xiūxi.'},
+{c:'健',p:'jiàn',r:'крепкий, здоровый',a:'jian',parts:'<b lang="zh">亻</b> человек + <b lang="zh">建</b> jiàn (<b lang="zh">聿</b> кисть и <b lang="zh">廴</b> дорожка)',img:'jian',alt:'Здоровый Сёма 亻 идёт с Алисой и Фуфу по зелёной дорожке 廴, рядом кисть 聿',
+ st:'Человек <b lang="zh">亻</b> выздоровел! Алиса кистью <b lang="zh">聿</b> рисует ему длинную зелёную дорожку <b lang="zh">廴</b>, вместе получается <b lang="zh">建</b> (jiàn). Кисть резко опускается: <b>jiàn!</b> 4-й тон.',w:'健康',wp:'jiànkāng',wr:'здоровый',wa:'jiankang'}]},
+{"t": "Сосед помогает мне присматривать за ребёнком.", "zh": "<b>邻居</b>帮我<b>照顾</b><b>孩子</b>。", "py": "Línjū bāng wǒ zhàogù háizi.", "d": [{"c": "邻", "p": "lín", "r": "сосед", "a": "lin2", "parts": "<span><b lang=\"zh\">令</b> lìng приказ</span> + <b lang=\"zh\">阝</b> ограда", "img": "lin", "alt": "Сёма держит табличку 令, сосед за калиткой со знаком 阝 машет рукой", "st": "Сёма принёс табличку <b lang=\"zh\">令</b> (lìng) к ограде <b lang=\"zh\">阝</b>. Сосед поднимает руку вверх: <b>lín!</b> Голос поднимается вместе с рукой: 2-й тон.", "w": "邻居", "wp": "línjū", "wr": "сосед", "wa": "linju"}, {"c": "顾", "p": "gù", "r": "присматривать, заботиться", "a": "gu4", "parts": "<b lang=\"zh\">厄</b> беда + <b lang=\"zh\">页</b> голова", "img": "gu", "alt": "Алиса и Сёма заглядывают в нишу со знаком 厄, где сидит кукла, у Сёмы табличка 页", "st": "Беда <b lang=\"zh\">厄</b>: кукла упала в нишу! Алиса и Сёма наклоняют головы <b lang=\"zh\">页</b> и присматривают за ней. Кукла летит вниз: <b>gù!</b> 4-й тон.", "w": "照顾", "wp": "zhàogù", "wr": "заботиться, присматривать", "wa": "zhaogu"}, {"c": "孩", "p": "hái", "r": "ребёнок", "a": "hai2", "parts": "<b lang=\"zh\">子</b> ребёнок + <span><b lang=\"zh\">亥</b> hài знак Свиньи</span>", "img": "hai", "alt": "Алиса играет с куклой 子 и розовой свинкой 亥", "st": "Ребёнок <b lang=\"zh\">子</b> играет со свинкой <b lang=\"zh\">亥</b> (hài) и тянет ручки вверх: <b>hái!</b> Голос тоже идёт вверх: 2-й тон.", "w": "孩子", "wp": "háizi", "wr": "ребёнок", "wa": "haizi", "n": "В этом слове второй слог лёгкий, без тона: háizi."}]},
+{"t": "Чтобы подготовиться к экзамену, нужно повторить материал.", "zh": "为了<b>准备</b><b>考试</b>，要<b>复习</b>。", "py": "Wèile zhǔnbèi kǎoshì, yào fùxí.", "d": [{"c": "准", "p": "zhǔn", "r": "точный", "a": "zhun3", "parts": "<b lang=\"zh\">冫</b> лёд + <b lang=\"zh\">隹</b> птица", "img": "zhun", "alt": "Алиса сажает птичку на лёд, рядом знаки 冫 и 隹, попугай Дуо показывает на птицу", "st": "Птичка <b lang=\"zh\">隹</b> садится точно на льдинку <b lang=\"zh\">冫</b>. Лапки пружинят вниз и вверх: <b>zhǔn.</b> Голос делает так же: 3-й тон.", "w": "准备", "wp": "zhǔnbèi", "wr": "готовиться", "wa": "zhunbei"}, {"c": "试", "p": "shì", "r": "пробовать, проверять", "a": "shi4", "parts": "<b lang=\"zh\">讠</b> речь + <span><b lang=\"zh\">式</b> shì образец</span>", "img": "shi", "alt": "Попугай Дуо говорит 讠, на доске образец 式, Алиса ставит галочку", "st": "Дуо говорит <b lang=\"zh\">讠</b>, а на доске образец <b lang=\"zh\">式</b> (shì). Алиса проверяет и ставит галочку: <b>shì!</b> Голос резко вниз: 4-й тон.", "w": "考试", "wp": "kǎoshì", "wr": "экзамен", "wa": "kaoshi"}, {"c": "复", "p": "fù", "r": "снова, повторять", "a": "fu4", "parts": "<b lang=\"zh\">𠂉</b> крыша + <b lang=\"zh\">日</b> солнце + <b lang=\"zh\">夂</b> шаг", "img": "fu", "alt": "Сёма показывает знаки 𠂉, 日, 夂, Алиса идёт по камням под солнцем", "st": "Под крышей <b lang=\"zh\">𠂉</b> светит солнце <b lang=\"zh\">日</b>, и Алиса снова идёт той же дорожкой <b lang=\"zh\">夂</b>. Нога ступает вниз: <b>fù!</b> 4-й тон.", "w": "复习", "wp": "fùxí", "wr": "повторять материал", "wa": "fuxi"}]},
+{"t": "На вечеринке есть торт и подарки.", "zh": "<b>聚会</b>上有<b>蛋糕</b>和<b>礼物</b>。", "py": "Jùhuì shang yǒu dàngāo hé lǐwù.", "d": [{"c": "聚", "p": "jù", "r": "собираться", "a": "ju4", "parts": "<span><b lang=\"zh\">取</b> qǔ брать (<b lang=\"zh\">耳</b> ухо и <b lang=\"zh\">又</b> рука)</span> + <b lang=\"zh\">乑</b> люди", "img": "ju", "alt": "Алиса складывает 耳 и 又 в 取, внизу собрались куклы вокруг знака 聚", "st": "Алиса берёт <b lang=\"zh\">取</b> (qǔ) друзей за руки и ведёт к столу: внизу собрались люди <b lang=\"zh\">乑</b>. Стрелка вниз: <b>jù!</b> 4-й тон.", "w": "聚会", "wp": "jùhuì", "wr": "вечеринка, встреча", "wa": "juhui"}, {"c": "糕", "p": "gāo", "r": "пирог, торт", "a": "gao1", "parts": "<b lang=\"zh\">米</b> рис + <span><b lang=\"zh\">羔</b> gāo ягнёнок</span>", "img": "gao", "alt": "Сёма и Алиса у торта с ягнёнком, таблички 米 и 羔", "st": "Торт из рисовой муки <b lang=\"zh\">米</b>, а сверху сидит ягнёнок <b lang=\"zh\">羔</b> (gāo). Крем лежит гладко и ровно: <b>gāo…</b> 1-й тон.", "w": "蛋糕", "wp": "dàngāo", "wr": "торт", "wa": "dangao"}, {"c": "礼", "p": "lǐ", "r": "подарок, вежливость", "a": "li3", "parts": "<b lang=\"zh\">礻</b> алтарь + <b lang=\"zh\">乚</b> изгиб", "img": "li", "alt": "Алиса ставит подарок на полку со знаками 礻 и 乚, Фуфу смотрит", "st": "Алиса несёт подарок к алтарю <b lang=\"zh\">礻</b>. Она кланяется вниз и выпрямляется, спина рисует изгиб <b lang=\"zh\">乚</b>: <b>lǐ.</b> 3-й тон.", "w": "礼物", "wp": "lǐwù", "wr": "подарок", "wa": "liwu"}]},
+{"t": "Рядом со станцией метро есть парк.", "zh": "<b>地铁</b>站<b>附近</b>有<b>公园</b>。", "py": "Dìtiězhàn fùjìn yǒu gōngyuán.", "d": [{"c": "铁", "p": "tiě", "r": "железо", "a": "tie3", "parts": "<b lang=\"zh\">钅</b> металл + <b lang=\"zh\">失</b> потерять", "img": "tie", "alt": "Сёма у рельсов тянется за билетом 失, на рельсе знак 钅", "st": "Сёма чуть не потерял <b lang=\"zh\">失</b> билет: он упал к железным рельсам <b lang=\"zh\">钅</b> и подпрыгнул. Билет вниз и вверх: <b>tiě.</b> 3-й тон.", "w": "地铁", "wp": "dìtiě", "wr": "метро", "wa": "ditie"}, {"c": "附", "p": "fù", "r": "прилегать, рядом", "a": "fu4", "parts": "<b lang=\"zh\">阝</b> холм, стена + <span><b lang=\"zh\">付</b> fù платить</span>", "img": "fuj", "alt": "Алиса у метро тянет вниз рычаг на табличке 付, выше знак 阝", "st": "На стене <b lang=\"zh\">阝</b> рядом с метро висит табличка «платить» <b lang=\"zh\">付</b> (fù). Алиса тянет рычаг вниз: <b>fù!</b> 4-й тон.", "w": "附近", "wp": "fùjìn", "wr": "рядом, поблизости", "wa": "fujin"}, {"c": "园", "p": "yuán", "r": "сад, парк", "a": "yuan2", "parts": "<b lang=\"zh\">囗</b> ограда + <span><b lang=\"zh\">元</b> yuán монета</span>", "img": "yuan", "alt": "Фуфу прыгает в саду за оградой 囗 над монетой 元", "st": "За оградой <b lang=\"zh\">囗</b> лежит монета <b lang=\"zh\">元</b> (yuán). Фуфу радуется и подпрыгивает вверх: <b>yuán!</b> 2-й тон.", "w": "公园", "wp": "gōngyuán", "wr": "парк", "wa": "gongyuan"}]},
+{"t": "На эту рубашку скидка, она недорогая.", "zh": "这件<b>衬衫</b><b>打折</b>，很<b>便宜</b>。", "py": "Zhè jiàn chènshān dǎzhé, hěn piányi.", "d": [{"c": "衬", "p": "chèn", "r": "подкладка; рубашка (в слове 衬衫)", "a": "chen4", "parts": "<b lang=\"zh\">衤</b> одежда + <span><b lang=\"zh\">寸</b> cùn мера длины</span>", "img": "chen", "alt": "Алиса измеряет линейкой рубашку со знаками 衤 и 寸", "st": "Алиса измеряет одежду <b lang=\"zh\">衤</b> линейкой <b lang=\"zh\">寸</b> (cùn). Бирка свисает вниз: <b>chèn!</b> 4-й тон.", "w": "衬衫", "wp": "chènshān", "wr": "рубашка", "wa": "chenshan"}, {"c": "折", "p": "zhé", "r": "сгибать; скидка", "a": "zhe2", "parts": "<b lang=\"zh\">扌</b> рука + <span><b lang=\"zh\">斤</b> топор</span>", "img": "zhe", "alt": "Сёма поднимает ценник 扌 над топором 斤", "st": "Рука <b lang=\"zh\">扌</b> берёт ценник, а топор <b lang=\"zh\">斤</b> отрубил от цены половину. Рука идёт вверх: <b>zhé!</b> 2-й тон.", "w": "打折", "wp": "dǎzhé", "wr": "делать скидку", "wa": "dazhe"}, {"c": "宜", "p": "yí", "r": "подходящий", "a": "yi2", "parts": "<b lang=\"zh\">宀</b> крыша + <b lang=\"zh\">且</b> полка", "img": "yi", "alt": "Фуфу под крышей магазина 宀 смотрит на вывеску 且 и знак скидки", "st": "Под крышей магазина <b lang=\"zh\">宀</b> стоит полка <b lang=\"zh\">且</b>. Фуфу увидела скидку и смотрит вверх: <b>yí?</b> 2-й тон.", "w": "便宜", "wp": "piányi", "wr": "дешёвый", "wa": "pianyi", "n": "В этом слове второй слог лёгкий, без тона: piányi."}]},
+{"t": "Поднялась температура – пойду в больницу на осмотр.", "zh": "我<b>发烧</b>了，要去<b>医院</b><b>检查</b>。", "py": "Wǒ fāshāo le, yào qù yīyuàn jiǎnchá.", "d": [{"c": "烧", "p": "shāo", "r": "гореть, жар", "a": "shao1", "parts": "<b lang=\"zh\">火</b> огонь + <span><b lang=\"zh\">尧</b> Yáo император Яо</span>", "img": "shao", "alt": "Алиса у огня 火 и фигурки императора 尧, на экране градусник и ровная линия", "st": "Рядом с огнём <b lang=\"zh\">火</b> сидит император <b lang=\"zh\">尧</b> (Yáo), ему жарко. Линия на экране ровная: <b>shāo…</b> 1-й тон.", "w": "发烧", "wp": "fāshāo", "wr": "температурить", "wa": "fashao"}, {"c": "院", "p": "yuàn", "r": "двор, учреждение", "a": "yuan4", "parts": "<b lang=\"zh\">阝</b> стена + <span><b lang=\"zh\">完</b> wán закончить</span>", "img": "yuann", "alt": "Сёма у дверей больницы со знаками 阝 и 完, стрелки идут вниз", "st": "За стеной <b lang=\"zh\">阝</b> больница, там лечение доводят до конца <b lang=\"zh\">完</b> (wán). Стрелки вниз: <b>yuàn!</b> 4-й тон.", "w": "医院", "wp": "yīyuàn", "wr": "больница", "wa": "yiyuan"}, {"c": "检", "p": "jiǎn", "r": "проверять", "a": "jian3", "parts": "<b lang=\"zh\">木</b> дерево + <span><b lang=\"zh\">佥</b> qiān все вместе</span>", "img": "jiancha", "alt": "Дуо держит знак 佥, Алиса стучит палочкой по деревянному кубику 木", "st": "Дуо и Алиса вместе <b lang=\"zh\">佥</b> (qiān) проверяют деревянный кубик <b lang=\"zh\">木</b>. Палочка идёт вниз и вверх: <b>jiǎn.</b> 3-й тон.", "w": "检查", "wp": "jiǎnchá", "wr": "проверять, осмотр", "wa": "jiancha"}]},
+{"t": "Осенью кататься на велосипеде прохладно.", "zh": "<b>秋天</b><b>骑</b>自行车很<b>凉快</b>。", "py": "Qiūtiān qí zìxíngchē hěn liángkuai.", "d": [{"c": "秋", "p": "qiū", "r": "осень", "a": "qiu1", "parts": "<b lang=\"zh\">禾</b> колосья + <b lang=\"zh\">火</b> огонь", "img": "qiu", "alt": "Алиса держит колосья 禾 у очага 火 в осеннем парке", "st": "Осенью колосья <b lang=\"zh\">禾</b> золотые, как огонь <b lang=\"zh\">火</b>. Алиса спокойно тянет: <b>qiū…</b> Голос ровный: 1-й тон.", "w": "秋天", "wp": "qiūtiān", "wr": "осень", "wa": "qiutian"}, {"c": "骑", "p": "qí", "r": "ехать верхом", "a": "qi2", "parts": "<b lang=\"zh\">马</b> лошадь + <span><b lang=\"zh\">奇</b> qí удивительный</span>", "img": "qi", "alt": "Сёма на велосипеде смотрит на лошадку 马 со знаком 奇", "st": "Сёма едет на велосипеде и видит удивительную <b lang=\"zh\">奇</b> (qí) лошадку <b lang=\"zh\">马</b>. Брови вверх: <b>qí?</b> 2-й тон.", "w": "骑车", "wp": "qíchē", "wr": "ехать на велосипеде", "wa": "qiche"}, {"c": "凉", "p": "liáng", "r": "прохладный", "a": "liang2", "parts": "<b lang=\"zh\">冫</b> лёд + <span><b lang=\"zh\">京</b> jīng столица</span>", "img": "liang", "alt": "Фуфу в свитере подняла мордочку, рядом лёд 冫 и храм 京", "st": "В столице <b lang=\"zh\">京</b> (jīng) прохладно, как у льда <b lang=\"zh\">冫</b>. Фуфу поднимает мордочку вверх, к ветерку: <b>liáng!</b> 2-й тон.", "w": "凉快", "wp": "liángkuai", "wr": "прохладный", "wa": "liangkuai", "n": "В этом слове второй слог лёгкий, без тона: liángkuai."}]},
+{"t": "Я сообщу тебе своё решение в СМС.", "zh": "我会发<b>短信</b><b>告诉</b>你我的<b>决定</b>。", "py": "Wǒ huì fā duǎnxìn gàosu nǐ wǒ de juédìng.", "d": [{"c": "短", "p": "duǎn", "r": "короткий", "a": "duan3", "parts": "<b lang=\"zh\">矢</b> стрела + <span><b lang=\"zh\">豆</b> dòu боб</span>", "img": "duan", "alt": "Сёма показывает рукой дугу, на столе стрела 矢 и бобы 豆", "st": "Стрела <b lang=\"zh\">矢</b> короткая, чуть длиннее боба <b lang=\"zh\">豆</b> (dòu). Рука рисует дугу вниз и вверх: <b>duǎn.</b> 3-й тон.", "w": "短信", "wp": "duǎnxìn", "wr": "СМС", "wa": "duanxin"}, {"c": "诉", "p": "sù", "r": "рассказать", "a": "su4", "parts": "<b lang=\"zh\">讠</b> речь + <b lang=\"zh\">斥</b> отталкивать", "img": "su", "alt": "Алиса нажимает на телефон со знаком 斥, рядом облачко 讠", "st": "Алиса говорит <b lang=\"zh\">讠</b> и решительно <b lang=\"zh\">斥</b> жмёт на экран: отправлено! Палец вниз: <b>sù!</b> 4-й тон.", "w": "告诉", "wp": "gàosu", "wr": "сообщить, рассказать", "wa": "gaosu", "n": "В этом слове второй слог лёгкий, без тона: gàosu."}, {"c": "决", "p": "jué", "r": "решать", "a": "jue2", "parts": "<b lang=\"zh\">冫</b> лёд + <b lang=\"zh\">夬</b> решительно", "img": "jue", "alt": "Сёма поднимает карточку 夬, рядом Дуо и лёд 冫", "st": "Лёд <b lang=\"zh\">冫</b> треснул, медлить нельзя! Сёма решительно поднимает карточку <b lang=\"zh\">夬</b> вверх: <b>jué!</b> 2-й тон.", "w": "决定", "wp": "juédìng", "wr": "решение, решить", "wa": "jueding"}]}];
+let day=0,D=DAYS[0].d;
+/* Дни открываются по одному: 1 января 11:00 по Москве, 2 января 11:00 и так далее. Просмотр заранее по секретной ссылке */
+let vip=false;const isOpen=i=>vip||Date.now()>=Date.UTC(2027,0,1+i,8);
+const check=async()=>{try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(location.hash.slice(1)));vip=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')==='9c2b91f828bdb44721e5fa95711ee35dff2c9320172cba609feb59d0d336a605'}catch{}};
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ic='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+let done=new Set(),cur=0,hw=null,times=0,au=null;
+const mem={},load=n=>{try{return new Set(JSON.parse(localStorage.getItem('nihao-m-den'+n)||'[]').filter(x=>x>=0&&x<3))}catch{return mem[n]||new Set}};
+let btns=[];
+const play=n=>{au?.pause();au=new Audio('m/'+n+'.mp3');au.play().catch(()=>{$('say').textContent='Звук не включился. Нажмите ещё раз.'})};
+function paint(){btns.forEach((b,i)=>b.classList.toggle('ok',done.has(i)));$('prog').textContent=done.size+'/3';$('done').hidden=done.size<3;
+ mem[day+1]=done;try{localStorage.setItem('nihao-m-den'+(day+1),JSON.stringify([...done]))}catch{}
+ [...$('days').children].forEach((b,i)=>{b.toggleAttribute('aria-current',i===day);b.classList.toggle('ok',(i===day?done:load(i+1)).size===3)})}
+function make(outline){$('hw').innerHTML='';$('pad').classList.remove('on');const s=$('pad').clientWidth;
+ hw=HanziWriter.create('hw',D[cur].c,{width:s,height:s,padding:s*.08,charDataLoader:c=>STROKES[c],strokeColor:'#9b2323',outlineColor:'#eadfd6',highlightColor:'#ffb300',drawingColor:'#2a1512',drawingWidth:s*.05,strokeAnimationSpeed:1.2,delayBetweenStrokes:180,showCharacter:false,showOutline:outline});return hw}
+function show(){const w=make(true);$('say').textContent='Смотрите, в каком порядке пишем.';if(calm){w.showCharacter();return}
+ w.animateCharacter({onComplete:()=>{if(w===hw)$('say').textContent='Теперь попробуйте сами.'}})}
+function write(){const w=make(times===0);$('pad').classList.add('on');$('say').textContent='Ведите пальцем или мышкой прямо по квадрату.';
+ w.quiz({leniency:1.25,showHintAfterMisses:2,
+  onMistake:()=>{$('say').textContent='Чуть не так. Подсказка загорится, попробуйте ещё.'},onCorrectStroke:()=>{$('say').textContent='Верно, дальше!'},
+  onComplete:()=>{if(w!==hw)return;times++;$('pad').classList.remove('on');play(D[cur].a);
+   $('say').innerHTML=times<3?`<b>Получилось! ${times} из 3.</b> Скажите вслух: ${D[cur].p}`:`<b>Написано 3 раза!</b> Скажите вслух: ${D[cur].p}`;
+   $('write').textContent=times<3?'Написать ещё раз':'Писать ещё'}})}
+function open(i,jump){cur=i;times=0;const d=D[i];btns.forEach((b,k)=>b.setAttribute('aria-expanded',k===i));
+ $('hint').hidden=true;$('lesson').hidden=false;$('ttl').innerHTML=`<b lang="zh">${d.c}</b> <span class="pin">${d.p}</span>, ${d.r}`;
+ $('s1').innerHTML=ic+d.p;$('s1').setAttribute('aria-label','Послушать '+d.p);$('parts').innerHTML=d.parts;$('pic').className=day<2?'wide':'';$('pic').src='m/'+d.img+'.jpg';$('pic').alt=d.alt;$('story').innerHTML=d.st;
+ $('word').innerHTML=`<button class="snd" id="s2" aria-label="Послушать ${d.wp}">${ic}<span lang="zh">${d.w}</span></button><span>${d.wp}, ${d.wr}</span>${d.n?`<small>${d.n}</small>`:''}`;
+ $('s2').onclick=()=>play(d.wa);$('write').textContent='Писать самому';show();
+ if(jump){$('lesson').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});$('ttl').focus({preventScroll:true})}}
+function go(n,jump){day=n;const x=DAYS[n];D=x.d;$('full').href='https://nihaovibe.ru/u'+String([2,1][n]||n+1).padStart(2,'0')+'.html';done=load(n+1);au?.pause();window.speechSynthesis?.cancel();
+ $('dn').textContent='Новогодний марафон · День '+(n+1);$('h').textContent=x.t;$('fz').innerHTML=x.zh;$('fp').textContent=x.py;$('fr').textContent=x.t;
+ $('cards').innerHTML=D.map(d=>`<button aria-expanded="false"><i>${d.p}</i><b lang="zh">${d.c}</b><span>${d.r}</span></button>`).join('');
+ btns=[...$('cards').children];btns.forEach((b,i)=>b.onclick=()=>open(i,true));$('lesson').hidden=true;$('hint').hidden=false;
+ {const nx=n+1<DAYS.length;$('nday').hidden=!nx||!isOpen(n+1);$('soon').textContent=nx&&!isOpen(n+1)?`День ${n+2} откроется ${n+2} января в 11:00 по Москве.`:'';}$('nday').textContent='День '+(n+2);paint();if(jump)window.scrollTo({top:0,behavior:calm?'auto':'smooth'})}
+$('days').innerHTML=DAYS.map((_,i)=>`<button aria-label="День ${i+1}">${i+1}</button>`).join('');
+[...$('days').children].forEach((b,i)=>b.onclick=()=>go(i,true));$('nday').onclick=()=>go(day+1,true);
+$('s1').onclick=()=>play(D[cur].a);$('show').onclick=show;$('write').onclick=write;
+$('next').onclick=()=>{done.add(cur);paint();const n=[1,2].map(k=>(cur+k)%3).find(k=>!done.has(k));
+ if(n!==undefined)open(n,true);else{$('lesson').hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded',false));$('phrase').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}};
+/* Фраза читается голосом телефона: кнопка видна, только если есть китайский голос */
+const syn=window.speechSynthesis,voice=()=>syn?.getVoices().find(v=>/^(zh|cmn)[-_]?(Hans[-_]?)?CN/i.test(v.lang));
+const chk=()=>{if(voice()){$('sp').innerHTML=ic+'Послушать фразу';$('sp').hidden=false}};
+if(syn){chk();syn.addEventListener?.('voiceschanged',chk);$('sp').onclick=()=>{au?.pause();syn.cancel();const u=new SpeechSynthesisUtterance($('fz').textContent);u.lang='zh-CN';u.rate=.8;u.voice=voice();syn.speak(u)}}
+const start=()=>{const o=DAYS.map((_,i)=>i).filter(isOpen);if(!o.length){$('shut').hidden=false;$('app').hidden=true;return}
+ $('shut').hidden=true;$('app').hidden=false;[...$('days').children].forEach((b,i)=>b.disabled=!isOpen(i));
+ const q=+new URLSearchParams(location.search).get('den')-1;go(o.includes(q)?q:vip?0:o.at(-1))};
+check().then(start);addEventListener('hashchange',()=>check().then(start));
+}
+</script><script src="../metrika.js"></script></body></html>
