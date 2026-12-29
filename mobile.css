@@ -48,7 +48,7 @@ body{font-size:16px;line-height:1.45}
 h2,.hero .hg h1,.donat h2{font-size:26px!important}
 .w{padding-inline:16px}
 .getapp .w{padding-block:6px}.getapp img{width:34px;height:34px}.getapp .gb{min-height:40px;font-size:14px;padding:0 14px}
-.hero .brand-hero-link img{aspect-ratio:1000/400;object-position:50% 20%}
+.hero .brand-hero-link img{aspect-ratio:1000/420;object-position:50% 0}
 .mh1{padding:14px 16px 20px}.mh1 .mt{font-size:30px;margin-bottom:6px}.mh1 p{font-size:15.5px;line-height:1.4}.hero .mh1 .btn{min-height:48px;margin-top:12px;font-size:16px}.mh1 .more-l{min-height:44px;margin:0 0 -8px;font-size:15px}
 .hero .marathon.community-home{display:grid;grid-template-columns:minmax(0,1fr) 128px;column-gap:14px;padding:18px 16px}
 .marathon .mh,.marathon .mb{grid-column:1/-1}.marathon .mi{grid-column:1;grid-row:2;align-self:center}.marathon .dv{grid-column:2;grid-row:2;margin:0;align-self:center}
@@ -80,7 +80,7 @@ section.s{padding-top:24px}.lead{font-size:15.5px}
 }
 /* складной телефон: широкий, почти квадратный экран */
 @media(min-width:500px) and (max-width:760px){
-.hero .brand-hero-link img{aspect-ratio:auto;height:170px;object-position:50% 25%}
+.hero .brand-hero-link img{aspect-ratio:auto;height:205px;object-position:50% 0}
 .mh1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center;padding:14px 16px}
 .mh1 .mt{font-size:28px;grid-column:1;margin:0 0 4px}.mh1 p:not(.mt){grid-column:1;font-size:15px}
 .hero .mh1 .btn{grid-column:2;grid-row:1;width:auto;margin:0;padding:0 20px;font-size:15px;min-height:46px}.mh1 .more-l{grid-column:2;grid-row:2;margin:0;min-height:44px}
