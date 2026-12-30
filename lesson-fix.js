@@ -23,7 +23,7 @@ if(!free){try{const a=h.indexOf('<header>'),z=h.indexOf('</header>'),H=h.slice(a
 if(a>0&&z>a&&t&&p){const b=(p.match(/<b>([\s\S]*?)<\/b>/)||[])[1],sub=b&&/НПККЯ/.test(p)?b+' · НПККЯ, 3-е издание · HSK 2–3':p,i=H.indexOf('Наши мультики'),k=i<0?-1:Math.max(H.lastIndexOf('<p class="nets"',i),H.lastIndexOf('<div class="nets"',i),H.lastIndexOf('<span class="nets"',i)),tag=k<0?'':H.slice(k).match(/^<(\w+)/)[1],nets=k<0?'':H.slice(k,H.indexOf('</'+tag+'>',H.lastIndexOf('</a>')>k?H.lastIndexOf('</a>'):k)+tag.length+3);
 h=h.slice(0,a)+'<header><div class="wrap t1"><a class="lg" href="./"><img src="avatar.jpg" alt="" width="42" height="42">NihaoVibe</a><a class="al2" href="./#lessons">Все уроки</a></div><div class="wrap t2"><h1>'+t+'</h1><p>'+sub+'</p></div></header>'+h.slice(z+9);
 if(nets)h=h.replace('</main>',()=>nets+'</main>');
-h=h.replace('</main>',()=>'</main><link rel="stylesheet" href="lesson-free.css?v=3"><style>@media(max-width:480px){.opts button{font-size:16.5px!important;padding:8px 6px!important}}</style>')}}catch(e){}}
+h=h.replace('</main>',()=>'</main><link rel="stylesheet" href="lesson-free.css?v=4"><style>@media(max-width:480px){.opts button{font-size:16.5px!important;padding:8px 6px!important}}</style>')}}catch(e){}}
 h=h.replace(/https:\/\/boosty\.to\/nihaovibe[^"'\s<\\]*/g,()=>MAX).replace(/смотреть на Boosty/g,'написать нам в MAX').replace(/Boosty/g,'MAX');
 return h.replace('</head>',()=>css+'</head>')}catch(e){return h}}
 if(typeof module!=='undefined')module.exports=nvFix;
