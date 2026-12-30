@@ -5,7 +5,7 @@ const had=/"(сущ\.\/)?ГОК"/.test(h);
 h=h.replace(/"сущ\.\/ГОК"/g,'"сущ. или гл. + объект"').replace(/"ГОК"/g,'"гл. + объект"');
 if(had)h=h.replace(/(<section id="v-words"[^>]*>[\s\S]*?<p class="lead">[\s\S]*?<\/p>)/,(m)=>m+'<p class="lead"><b>гл. + объект</b> – слово из двух частей: действие и предмет. Например, 上车: 上 «подняться» и 车 «машина». Такое слово можно раздвинуть: 上了车 «сел в машину».</p>');
 h=h.replace('top:y-70','top:y-document.querySelector("nav").offsetHeight-8').replace('if(y<60||','if(y<document.querySelector("nav").offsetHeight||');
-h=h.replace(/<header>(?=<div class="wrap hd">)/,()=>'<header><div class="wrap nvtop"><a class="nvhome" href="./">← Все уроки</a>'+(free?'<span>Купить уроки: <a href="'+MAX+'" target="_blank" rel="noopener">MAX</a> <a href="'+IG+'" target="_blank" rel="noopener">Instagram</a></span>':'')+'</div>');
+h=h.replace(/<header>(?=<div class="wrap hd">)/,()=>'<header><div class="wrap nvtop"><a class="nvhome" href="./">← Все уроки</a>'+(free?'<span>Вопросы: <a href="'+MAX+'" target="_blank" rel="noopener">MAX</a> <a href="'+IG+'" target="_blank" rel="noopener">Instagram</a></span>':'')+'</div>');
 if(free)h=h.replace(/<span class="row"><a class="ch" href="https:\/\/boosty\.to\/nihaovibe"[^>]*>[^<]*<\/a><\/span>/,'');
 const css=`<style>
 @font-face{font-family:Unbounded;src:url(unbounded-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+2116}
