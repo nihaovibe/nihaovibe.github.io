@@ -47,12 +47,12 @@ const play=w=>{au?.pause();au=new Audio('m/'+w+'.mp3');au.play().catch(()=>{$('f
 const gapWord=(d,x)=>d.zh.includes(x.w)?x.w:null;
 function build(){const kinds=sh([0,0,0,0,0,1,1,1,1,1]);
  return sh(DAYS.flatMap((d,i)=>{const [a,b,c]=sh(d.d.map(x=>({...x,day:i})));
-  const q1={kind:'c',x:a,right:a.r,o:sh([a.r,...sh(all.filter(y=>y.c!==a.c&&!near(y.r,a.r))).filter((y,k,z)=>z.findIndex(t=>near(t.r,y.r))===k).slice(0,3).map(y=>y.r)])};
+  const q1={kind:'c',x:a,right:a.wr,o:sh([a.wr,...sh(all.filter(y=>y.w!==a.w&&!near(y.wr,a.wr))).filter((y,k,z)=>z.findIndex(t=>near(t.wr,y.wr))===k).slice(0,3).map(y=>y.wr)])};
   let y=b;if(kinds[i]&&!gapWord(d,y))y=[b,c,a].find(t=>gapWord(d,t));
   const o=sh([y.w,...sh(all.filter(t=>t.w!==y.w)).slice(0,3).map(t=>t.w)]);
   return [q1,{kind:kinds[i]?'g':'a',x:y,d,right:y.w,o}]}))}
 function show(){const q=qs[n],x=q.x;$('num').textContent=`${n+1} из ${qs.length}`;$('bar').style.width=n/qs.length*100+'%';$('fb').textContent='';$('next').hidden=true;
- $('q').innerHTML=q.kind==='c'?`<p>Что значит этот иероглиф?</p><div class="big" lang="zh">${x.c}</div>`:
+ $('q').innerHTML=q.kind==='c'?`<p>Что значит это слово?</p><div class="big" lang="zh">${x.w}</div>`:
   q.kind==='a'?`<p>Послушайте и выберите слово</p><button class="red" id="snd">Послушать</button>`:
   `<p>Какого слова не хватает?</p><p class="zh" lang="zh">${q.d.zh.replace(x.w,'<u></u>')}</p><p class="dim">${q.d.t}</p>`;
  if(q.kind==='a'){$('snd').onclick=()=>play(x.wa);play(x.wa)}
@@ -60,13 +60,13 @@ function show(){const q=qs[n],x=q.x;$('num').textContent=`${n+1} из ${qs.lengt
  [...$('opts').children].forEach((b,k)=>b.onclick=()=>answer(b,q.o[k]))}
 function answer(b,t){const q=qs[n],x=q.x,ok=t===q.right;[...$('opts').children].forEach((e,k)=>{e.disabled=true;if(q.o[k]===q.right)e.classList.add('ok')});
  if(ok)good++;else{b.classList.add('no');bad.push(x)}
- $('fb').innerHTML=(ok?'<b>Верно!</b> ':'<b>Не совсем.</b> ')+(q.kind==='c'?`${Z(x.c)} ${x.p} – ${x.r}`:`${Z(x.w)} ${x.wp} – ${x.wr}`);
+ $('fb').innerHTML=(ok?'<b>Верно!</b> ':'<b>Не совсем.</b> ')+`${Z(x.w)} ${x.wp} – ${x.wr}`;
  $('next').textContent=n+1<qs.length?'Дальше':'Узнать результат';$('next').hidden=false;$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}
 function finish(){const p=good>=PASS;$('quiz').hidden=true;$('res').hidden=false;
  $('rbox').innerHTML=`<p class="score">${good} из ${qs.length}</p>`+(p?`<h2>Поздравляем, скидка 50% ваша!</h2>`+(PROMO?`<p>Ваш промокод:</p><p class="code">${PROMO}</p><p>Он действует на любые уроки до 18 января включительно. Введите его на странице оплаты каждого урока: 599 ₽ станет 299 ₽, а 299 ₽ станет 149 ₽.</p><a class="btn red" href="../#lessons">Выбрать урок</a>`:`<p>Сделайте снимок этого экрана и пришлите нам сообщением во ВКонтакте. Мы ответим, как получить скидку.</p><a class="btn red" href="https://vk.com/im?sel=-244421986" target="_blank" rel="noopener">Написать нам</a><p class="dim">Тест пройден ${new Date().toLocaleString('ru',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</p>`):
-  `<h2>Ещё чуть-чуть!</h2><p>Для скидки нужно 16 верных ответов. Повторите иероглифы ниже и пройдите тест ещё раз.</p>`);
+  `<h2>Ещё чуть-чуть!</h2><p>Для скидки нужно 16 верных ответов. Повторите слова ниже и пройдите тест ещё раз.</p>`);
  const m=bad.filter((x,i)=>bad.findIndex(y=>y.c===x.c)===i);$('err').hidden=!m.length;
- $('err').innerHTML='<h2>Стоит повторить</h2><ul>'+m.sort((a,b)=>a.day-b.day).map(x=>`<li>${Z(x.c)} ${x.p} – ${x.r}. <a href="./?den=${x.day+1}${location.hash}">День ${x.day+1}</a></li>`).join('')+'</ul>';
+ $('err').innerHTML='<h2>Стоит повторить</h2><ul>'+m.sort((a,b)=>a.day-b.day).map(x=>`<li>${Z(x.w)} ${x.wp} – ${x.wr}. <a href="./?den=${x.day+1}${location.hash}">День ${x.day+1}</a></li>`).join('')+'</ul>';
  $('rbox').focus({preventScroll:true});scrollTo(0,0)}
 const begin=()=>{qs=build();n=good=0;bad=[];$('intro').hidden=$('res').hidden=true;$('quiz').hidden=false;show();scrollTo(0,0)};
 $('go').onclick=$('again').onclick=begin;$('next').onclick=()=>{n++;n<qs.length?(show(),scrollTo(0,0)):finish()};
