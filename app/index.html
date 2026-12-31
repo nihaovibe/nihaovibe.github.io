@@ -182,7 +182,7 @@ async function full(k){const f=$('#full');f.hidden=false;f.innerHTML='<button id
 // Установка на телефон
 const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;let ask=null;
 const redraw=()=>{if(tab=='today'&&!$('#nav').hidden&&!dlg.open){const y=m.scrollTop;today();m.scrollTop=y}};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;redraw()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(dlg.open&&$('#had'))offer();redraw()});
 addEventListener('appinstalled',()=>{ask=null;if(!$('#nav').hidden){if(dlg.open)dlg.close();go('today')}});
 // Instagram, TikTok и другие открывают сайт внутри себя: оттуда приложение не ставится
 const inApp=ios&&/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|VKClient|VKAndroidApp|Line\//i.test(navigator.userAgent);
@@ -200,7 +200,7 @@ const point=()=>{$('#tip')?.remove();const u=navigator.userAgent,top=meta||/CriO
   document.body.append(t);$('#tx').onclick=()=>t.remove()};
 const install=()=>{if(meta){try{history.replaceState(null,'','?steps')}catch(e){}return point()}if(inApp)return jump();if(away)return android();if(ask){const x=ask;ask=null;x.prompt();return}if(ios)return point();android()};
 // Пришли по кнопке «Скачать»: сразу одно окно с одной кнопкой, без поиска по странице
-const offer=()=>{dlg.innerHTML='<div class="card"><img src="icon2-192.png" width="96" height="96" alt="" style="border-radius:22px"><h2>Приложение NihaoVibe</h2><p>Слова и пропись каждый день. Бесплатно, работает без интернета.</p><button class="main" id="oi" style="width:100%;font-size:18px;min-height:56px">Установить</button></div><button id="dx" style="width:100%;margin-top:12px">Не сейчас</button>';dlg.showModal();$('#oi').onclick=()=>{dlg.close();install()};$('#dx').onclick=()=>dlg.close()};
+const offer=()=>{const had=!ios&&!ask&&!!ls('nv-installed'),hint=!ios&&!away?'<p class="soft">Потом телефон или браузер спросит ещё раз: там тоже нажмите «Установить»</p>':'';dlg.innerHTML='<div class="card"><img src="icon2-192.png" width="96" height="96" alt="" style="border-radius:22px"><h2>Приложение NihaoVibe</h2>'+(had?'<p id="had">Приложение уже установлено. Откройте его значком NihaoVibe на главном экране.</p></div><button id="dx" style="width:100%;margin-top:12px">Понятно</button>':'<p>Слова и пропись каждый день. Бесплатно, работает без интернета.</p><button class="main" id="oi" style="width:100%;font-size:18px;min-height:56px">Установить</button>'+hint+'</div><button id="dx" style="width:100%;margin-top:12px">Не сейчас</button>');if(!dlg.open)dlg.showModal();if($('#oi'))$('#oi').onclick=()=>{dlg.close();install()};$('#dx').onclick=()=>dlg.close()};
 // Android: никаких окон с инструкциями. Кнопка видна, только когда она сразу ставит приложение:
 // в Chrome – когда он готов к установке; из Instagram и других браузеров – открывает Chrome
 const droid=/Android/.test(navigator.userAgent),BR=(navigator.userAgentData?.brands||[]).map(b=>b.brand).join(),away=droid&&(BR&&!/Google Chrome/.test(BR)||!!window.yandex||/; wv\)|Instagram|FB_IAB|FBAV|TikTok|musical_ly|VKAndroidApp|SamsungBrowser|YaBrowser|YaApp|YaSearch|OPR\/|Firefox|MiuiBrowser|HuaweiBrowser/i.test(navigator.userAgent));
