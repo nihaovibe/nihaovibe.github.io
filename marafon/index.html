@@ -45,7 +45,7 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.14;font-weight:800;margin:14px 0
 .word{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.word small{color:var(--dim);font-size:15px;flex-basis:100%}
 .parts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:17px}.parts b{font-size:30px;line-height:1;background:var(--card);color:var(--red);border-radius:12px;padding:8px 12px;display:inline-block}
 .how{font-weight:700;font-size:18px}.ex{display:grid;gap:12px}.ex:empty{display:none}.ex b{color:var(--rose)}
-.wd{display:flex;justify-content:center;gap:8px;font-size:34px;line-height:1.2;font-weight:700;color:#cdb99a;margin-bottom:-8px}.wd .on{color:var(--red)}
+.wd{display:flex;justify-content:center;gap:12px}.wd button{font:700 36px/1 "Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;width:68px;height:64px;padding:0;background:#f7efde;color:#b39a76;border:2px solid var(--line)}.wd button.on{color:var(--red);background:#fff;border-color:var(--red)}.wh{text-align:center;color:var(--dim);font-size:14px;margin:-10px 0 -6px}
 #pad{position:relative;width:min(100%,340px);aspect-ratio:1;margin:auto;background:#fff;border:4px solid #9b2323;border-radius:14px;overflow:hidden;-webkit-user-select:none;user-select:none}
 #pad.on{touch-action:none;cursor:crosshair}#pad .g{position:absolute;inset:0;width:100%;height:100%;stroke:#e9a5a2;stroke-width:.6;stroke-dasharray:3 2.4;fill:none}#hw{position:absolute;inset:0}#hw svg{display:block}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.row button{flex:1 1 150px;background:#f7efde}.row .main{background:#9b2323;color:#fff}
@@ -55,7 +55,8 @@ figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:18
 </style>
 <section id="lesson" hidden aria-live="off">
 <div class="hd"><h2 id="ttl" tabindex="-1"></h2><button class="snd" id="s1"></button></div>
-<p class="wd" id="wd" lang="zh" aria-hidden="true"></p>
+<div class="wd" id="wd" lang="zh" role="group" aria-label="Иероглифы слова"></div>
+<p class="wh">Нажмите на иероглиф, чтобы перейти к нему</p>
 <div id="pad"><svg class="g" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0V100M0 50H100M0 0L100 100M100 0L0 100"/></svg><div id="hw"></div></div>
 <p id="say" aria-live="polite"></p>
 <div class="row"><button id="show">Показать</button><button id="write" class="main">Писать самому</button></div>
@@ -127,18 +128,24 @@ const play=n=>{au?.pause();au=new Audio('m/'+n+'.mp3');au.play().catch(()=>{$('s
 function paint(){btns.forEach((b,i)=>b.classList.toggle('ok',done.has(i)));$('prog').textContent=done.size+'/3';$('done').hidden=done.size<3;
  mem[day+1]=done;try{localStorage.setItem('nihao-m-den'+(day+1),JSON.stringify([...done]))}catch{}
  [...$('days').children].forEach((b,i)=>{b.toggleAttribute('aria-current',i===day);b.classList.toggle('ok',(i===day?done:load(i+1)).size===3)})}
-function make(outline,k){const t=[...D[cur].w];$('wd').innerHTML=t.map((c,n)=>`<span class="${n===k?'on':''}">${c}</span>`).join('');$('hw').innerHTML='';$('pad').classList.remove('on');const s=$('pad').clientWidth;
+function make(outline,k){const t=[...D[cur].w];$('wd').innerHTML=t.map((c,n)=>`<button type="button" class="${n===k?'on':''}" aria-pressed="${n===k}">${c}</button>`).join('');$('hw').innerHTML='';$('pad').classList.remove('on');const s=$('pad').clientWidth;
  hw=HanziWriter.create('hw',t[k],{width:s,height:s,padding:s*.08,charDataLoader:c=>STROKES[c],strokeColor:'#9b2323',outlineColor:'#eadfd6',highlightColor:'#ffb300',drawingColor:'#2a1512',drawingWidth:s*.05,strokeAnimationSpeed:1.2,delayBetweenStrokes:180,showCharacter:false,showOutline:outline});return hw}
 const last=k=>k===[...D[cur].w].length-1;
-function show(k=0){const w=make(true,k);$('say').textContent='Смотрите, в каком порядке пишем.';if(calm){w.showCharacter();if(!last(k))setTimeout(()=>{if(w===hw)show(k+1)},1800);return}
- w.animateCharacter({onComplete:()=>{if(w!==hw)return;if(last(k))$('say').textContent='Теперь попробуйте сами.';else setTimeout(()=>{if(w===hw)show(k+1)},700)}})}
-function write(k=0){const w=make(times===0,k),d=D[cur];$('pad').classList.add('on');$('say').textContent=k?'Отлично! Теперь следующий иероглиф слова.':'Ведите пальцем или мышкой прямо по квадрату.';
+/* pick: иероглиф, который человек выбрал сам; wrote: какие иероглифы слова уже написаны в этом круге */
+let pick=null,wrote=new Set,mode='show';
+function show(k=pick??0){mode='show';const stay=pick!==null,w=make(true,k);$('say').textContent='Смотрите, в каком порядке пишем.';
+ const end=()=>{if(w!==hw)return;if(stay||last(k))$('say').textContent='Теперь попробуйте сами.';else setTimeout(()=>{if(w===hw)show(k+1)},700)};
+ if(calm){w.showCharacter();setTimeout(end,1100);return}w.animateCharacter({onComplete:end})}
+function write(k=pick??0){mode='write';const w=make(times===0,k),d=D[cur];$('pad').classList.add('on');$('say').textContent=wrote.size?'Отлично! Теперь этот иероглиф.':'Ведите пальцем или мышкой прямо по квадрату.';
  w.quiz({leniency:1.25,showHintAfterMisses:2,
   onMistake:()=>{$('say').textContent='Чуть не так. Подсказка загорится, попробуйте ещё.'},onCorrectStroke:()=>{$('say').textContent='Верно, дальше!'},
-  onComplete:()=>{if(w!==hw)return;$('pad').classList.remove('on');if(!last(k)){setTimeout(()=>{if(w===hw)write(k+1)},700);return}times++;play(d.wa);
+  onComplete:()=>{if(w!==hw)return;$('pad').classList.remove('on');wrote.add(k);const n=[...d.w].findIndex((_,i)=>!wrote.has(i));
+   if(n>=0){$('say').textContent='Получилось!';setTimeout(()=>{if(w===hw){pick=null;write(n)}},900);return}
+   wrote.clear();pick=null;times++;play(d.wa);
    $('say').innerHTML=times<3?`<b>Получилось! ${times} из 3.</b> Скажите вслух: ${d.wp}`:`<b>Написано 3 раза!</b> Скажите вслух: ${d.wp}`;
    $('write').textContent=times<3?'Написать ещё раз':'Писать ещё'}})}
-function open(i,jump){cur=i;times=0;const d=D[i];btns.forEach((b,k)=>b.setAttribute('aria-expanded',k===i));
+$('wd').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=[...$('wd').children].indexOf(b);mode==='write'?write():show();$('wd').children[pick].focus({preventScroll:true})};
+function open(i,jump){cur=i;times=0;pick=null;wrote.clear();const d=D[i];btns.forEach((b,k)=>b.setAttribute('aria-expanded',k===i));
  $('hint').hidden=true;$('lesson').hidden=false;$('ttl').innerHTML=`<b lang="zh">${d.w}</b> <span class="pin">${d.wp}</span>, ${d.wr}`;
  $('s1').innerHTML=ic+d.wp;$('s1').setAttribute('aria-label','Послушать '+d.wp);$('parts').innerHTML=`<b lang="zh">${d.c}</b><span>=</span>${d.parts}`;$('pic').className=day<2?'wide':'';$('pic').src='m/'+d.img+'.jpg';$('pic').alt=d.alt;$('story').innerHTML=d.st;for(const k of['x1','x2'])$(k).innerHTML=d[k]?`<div class="parts">${d[k].parts}</div><p>${d[k].st}</p>`:'';
  $('word').innerHTML=`<button class="snd" id="s2" aria-label="Послушать ${d.p}">${ic}<span lang="zh">${d.c}</span></button><span>${d.p}, ${d.r}</span>${d.n?`<small>${d.n}</small>`:''}`;
