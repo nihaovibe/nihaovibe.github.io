@@ -125,7 +125,7 @@ const ic='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 
 let done=new Set(),cur=0,hw=null,times=0,au=null;
 const mem={},load=n=>{try{return new Set(JSON.parse(localStorage.getItem('nihao-m-den'+n)||'[]').filter(x=>x>=0&&x<3))}catch{return mem[n]||new Set}};
 let btns=[];
-const play=n=>{au?.pause();au=new Audio('m/'+n+'.mp3');au.play().catch(()=>{$('say').textContent='Звук не включился. Нажмите ещё раз.'})};
+const play=n=>{au?.pause();au=new Audio('m/'+n+'.mp3');au.play().catch(e=>{if(e.name!=='AbortError')for(const k of['say','hint'])$(k).textContent='Звук не включился. Нажмите ещё раз.'})};
 function paint(){btns.forEach((b,i)=>b.classList.toggle('ok',done.has(i)));$('prog').textContent=done.size+'/3';$('done').hidden=done.size<3;
  mem[day+1]=done;try{localStorage.setItem('nihao-m-den'+(day+1),JSON.stringify([...done]))}catch{}
  [...$('days').children].forEach((b,i)=>{b.toggleAttribute('aria-current',i===day);b.classList.toggle('ok',(i===day?done:load(i+1)).size===3)})}
@@ -152,20 +152,18 @@ function open(i,jump){cur=i;times=0;pick=null;wrote.clear();const d=D[i];btns.fo
  $('word').innerHTML=`<button class="snd" id="s2" aria-label="Послушать ${d.p}">${ic}<span lang="zh">${d.c}</span></button><span>${d.p}, ${d.r}</span>${d.n?`<small>${d.n}</small>`:''}`;
  $('s2').onclick=()=>play(d.a);$('write').textContent='Писать самому';show();
  if(jump){$('lesson').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});$('ttl').focus({preventScroll:true})}}
-function go(n,jump){day=n;const x=DAYS[n];D=x.d;$('full').href='https://nihaovibe.ru/u'+String([2,1][n]||n+1).padStart(2,'0')+'.html';done=load(n+1);au?.pause();window.speechSynthesis?.cancel();
+function go(n,jump){day=n;const x=DAYS[n];D=x.d;$('full').href='https://nihaovibe.ru/u'+String([2,1][n]||n+1).padStart(2,'0')+'.html';done=load(n+1);au?.pause();
  $('dn').textContent='Новогодний марафон · День '+(n+1);$('h').textContent=x.t;$('fz').innerHTML=x.zh;$('fp').textContent=x.py;$('fr').textContent=x.t;
  $('cards').innerHTML=D.map(d=>`<button aria-expanded="false"><i>${d.wp}</i><b lang="zh">${d.w}</b><span>${d.wr}</span></button>`).join('');
- btns=[...$('cards').children];btns.forEach((b,i)=>b.onclick=()=>open(i,true));$('lesson').hidden=true;$('hint').hidden=false;
+ btns=[...$('cards').children];btns.forEach((b,i)=>b.onclick=()=>{open(i,true);play(D[i].wa)});$('lesson').hidden=true;$('hint').hidden=false;
  {const nx=n+1<DAYS.length;$('nday').hidden=!nx||!isOpen(n+1);$('soon').textContent=nx&&!isOpen(n+1)?`День ${n+2} откроется ${n+2} января в 9:00 по Москве.`:'';}if(n===DAYS.length-1){const o=vip||Date.now()>=Date.UTC(2027,0,11,6);$('nday').hidden=!o;$('soon').textContent=o?'':'11 января в 9:00 по Москве здесь откроется тест. 80% верных ответов – скидка 50%.';if(o)$('nday').textContent='Пройти тест'}if(n<DAYS.length-1)$('nday').textContent='День '+(n+2);paint();if(jump)window.scrollTo({top:0,behavior:calm?'auto':'smooth'})}
 $('days').innerHTML=DAYS.map((_,i)=>`<button aria-label="День ${i+1}">${i+1}</button>`).join('');
 [...$('days').children].forEach((b,i)=>b.onclick=()=>go(i,true));$('nday').onclick=()=>day===DAYS.length-1?location.href='test.html'+location.hash:go(day+1,true);
 $('s1').onclick=()=>play(D[cur].wa);$('show').onclick=()=>show();$('write').onclick=()=>write();
 $('next').onclick=()=>{done.add(cur);paint();const n=[1,2].map(k=>(cur+k)%3).find(k=>!done.has(k));
  if(n!==undefined)open(n,true);else{$('lesson').hidden=true;btns.forEach(b=>b.setAttribute('aria-expanded',false));$('phrase').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}};
-/* Фраза читается голосом телефона: кнопка видна, только если есть китайский голос */
-const syn=window.speechSynthesis,voice=()=>syn?.getVoices().find(v=>/^(zh|cmn)[-_]?(Hans[-_]?)?CN/i.test(v.lang));
-const chk=()=>{if(voice()){$('sp').innerHTML=ic+'Послушать фразу';$('sp').hidden=false}};
-if(syn){chk();syn.addEventListener?.('voiceschanged',chk);$('sp').onclick=()=>{au?.pause();syn.cancel();const u=new SpeechSynthesisUtterance($('fz').textContent);u.lang='zh-CN';u.rate=.8;u.voice=voice();syn.speak(u)}}
+/* Фраза дня – звуковой файл, чтобы звучала и внутри MAX, Telegram и ВКонтакте */
+$('sp').innerHTML=ic+'Послушать фразу';$('sp').hidden=false;$('sp').onclick=()=>play('fraza'+(day+1));
 const start=()=>{const o=DAYS.map((_,i)=>i).filter(isOpen);if(!o.length){$('shut').hidden=false;$('app').hidden=true;return}
  $('shut').hidden=true;$('app').hidden=false;[...$('days').children].forEach((b,i)=>b.disabled=!isOpen(i));
  const q=+new URLSearchParams(location.search).get('den')-1;go(o.includes(q)?q:vip?0:o.at(-1))};
