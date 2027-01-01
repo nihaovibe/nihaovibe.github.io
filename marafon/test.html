@@ -43,7 +43,7 @@ const words=r=>r.toLowerCase().split(/[^а-яё]+/).filter(x=>x.length>3).map(x=
 const near=(a,b)=>words(a).some(x=>words(b).includes(x));
 const Z=t=>`<span lang="zh">${t}</span>`;
 let qs=[],n=0,good=0,bad=[],au=null;
-const play=w=>{au?.pause();au=new Audio('m/'+w+'.mp3');au.play().catch(()=>{$('fb').textContent='Звук не включился. Нажмите «Послушать» ещё раз.'})};
+const play=w=>{au?.pause();au=new Audio('m/'+w+'.mp3?v=4');au.play().catch(()=>{$('fb').textContent='Звук не включился. Нажмите «Послушать» ещё раз.'})};
 const gapWord=(d,x)=>d.zh.includes(x.w)?x.w:null;
 function build(){const kinds=sh([0,0,0,0,0,1,1,1,1,1]);
  return sh(DAYS.flatMap((d,i)=>{const [a,b,c]=sh(d.d.map(x=>({...x,day:i})));

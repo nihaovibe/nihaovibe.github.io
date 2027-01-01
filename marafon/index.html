@@ -125,7 +125,7 @@ const ic='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 
 let done=new Set(),cur=0,hw=null,times=0,au=null;
 const mem={},load=n=>{try{return new Set(JSON.parse(localStorage.getItem('nihao-m-den'+n)||'[]').filter(x=>x>=0&&x<3))}catch{return mem[n]||new Set}};
 let btns=[];
-const play=n=>{au?.pause();au=new Audio('m/'+n+'.mp3?v=3');au.play().catch(e=>{if(e.name!=='AbortError')for(const k of['say','hint'])$(k).textContent='Звук не включился. Нажмите ещё раз.'})};
+const play=n=>{au?.pause();au=new Audio('m/'+n+'.mp3?v=4');au.play().catch(e=>{if(e.name!=='AbortError')for(const k of['say','hint'])$(k).textContent='Звук не включился. Нажмите ещё раз.'})};
 function paint(){btns.forEach((b,i)=>b.classList.toggle('ok',done.has(i)));$('prog').textContent=done.size+'/3';$('done').hidden=done.size<3;
  mem[day+1]=done;try{localStorage.setItem('nihao-m-den'+(day+1),JSON.stringify([...done]))}catch{}
  [...$('days').children].forEach((b,i)=>{b.toggleAttribute('aria-current',i===day);b.classList.toggle('ok',(i===day?done:load(i+1)).size===3)})}
